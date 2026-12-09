@@ -1,0 +1,4 @@
+publish_github.py
+__pycache__/
+teckaf_center.db
+*.pyc
