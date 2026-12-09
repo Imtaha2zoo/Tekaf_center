@@ -54,16 +54,16 @@
 <div align="center">
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/boot.jpg" alt="بوت‌اسکرین"/></td>
-    <td width="50%"><img src="screenshots/dashboard.jpg" alt="داشبورد"/></td>
+    <td width="50%"><img src="docs/screenshots/boot.jpg" alt="بوت‌اسکرین"/></td>
+    <td width="50%"><img src="docs/screenshots/dashboard.jpg" alt="داشبورد"/></td>
   </tr>
   <tr>
     <td align="center">بوت‌اسکرین با ذرات سفید</td>
     <td align="center">داشبورد اصلی</td>
   </tr>
   <tr>
-    <td><img src="screenshots/sessions.jpg" alt="جلسات فعال"/></td>
-    <td><img src="screenshots/reports.jpg" alt="گزارش‌ها"/></td>
+    <td><img src="docs/screenshots/sessions.jpg" alt="جلسات فعال"/></td>
+    <td><img src="docs/screenshots/reports.jpg" alt="گزارش‌ها"/></td>
   </tr>
   <tr>
     <td align="center">جلسات فعال با تایمر زنده</td>
@@ -79,28 +79,28 @@
 <div align="center">
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/accounts.jpg" alt="انتخاب حساب"/></td>
-    <td width="50%"><img src="screenshots/login.jpg" alt="ورود"/></td>
+    <td width="50%"><img src="docs/screenshots/accounts.jpg" alt="انتخاب حساب"/></td>
+    <td width="50%"><img src="docs/screenshots/login.jpg" alt="ورود"/></td>
   </tr>
   <tr><td align="center">انتخاب حساب به سبک PS5</td><td align="center">ورود با رمز</td></tr>
   <tr>
-    <td><img src="screenshots/shop.jpg" alt="فروشگاه"/></td>
-    <td><img src="screenshots/snacks.jpg" alt="خوراکی‌ها"/></td>
+    <td><img src="docs/screenshots/shop.jpg" alt="فروشگاه"/></td>
+    <td><img src="docs/screenshots/snacks.jpg" alt="خوراکی‌ها"/></td>
   </tr>
   <tr><td align="center">فروشگاه</td><td align="center">مدیریت خوراکی‌ها</td></tr>
   <tr>
-    <td><img src="screenshots/ledger.jpg" alt="حساب دفتری"/></td>
-    <td><img src="screenshots/history.jpg" alt="تاریخچه"/></td>
+    <td><img src="docs/screenshots/ledger.jpg" alt="حساب دفتری"/></td>
+    <td><img src="docs/screenshots/history.jpg" alt="تاریخچه"/></td>
   </tr>
   <tr><td align="center">حساب دفتری مشتری‌ها</td><td align="center">تاریخچه</td></tr>
   <tr>
-    <td><img src="screenshots/consoles.jpg" alt="کنسول‌ها"/></td>
-    <td><img src="screenshots/inventory.jpg" alt="انبار"/></td>
+    <td><img src="docs/screenshots/consoles.jpg" alt="کنسول‌ها"/></td>
+    <td><img src="docs/screenshots/inventory.jpg" alt="انبار"/></td>
   </tr>
   <tr><td align="center">کنسول‌ها</td><td align="center">انبار</td></tr>
   <tr>
-    <td><img src="screenshots/recover.jpg" alt="فراموشی رمز"/></td>
-    <td><img src="screenshots/welcome.jpg" alt="خوش‌آمدگویی"/></td>
+    <td><img src="docs/screenshots/recover.jpg" alt="فراموشی رمز"/></td>
+    <td><img src="docs/screenshots/welcome.jpg" alt="خوش‌آمدگویی"/></td>
   </tr>
   <tr><td align="center">مودال شیشه‌ای فراموشی رمز</td><td align="center">خوش‌آمدگویی</td></tr>
 </table>
