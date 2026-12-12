@@ -2,310 +2,554 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تکاف سنتر — سیستم مدیریت گیم‌سنتر</title>
 <meta name="description" content="تکاف سنتر: سیستم کامل مدیریت گیم‌سنتر در یک فایل پایتون — Flask، دیتابیس SQLite، رابط فارسی PS5 و نسخه اندروید آفلاین.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Cpath d='M18 26h6l4 6h8l4-6h6c4 0 7 3 7 7v4c0 4-3 7-7 7h-2l-3-5H23l-3 5h-2c-4 0-7-3-7-7v-4c0-4 3-7 7-7z' fill='%234f8dff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<meta name="theme-color" content="#04060d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تکاف سنتر — سیستم مدیریت گیم‌سنتر">
+<meta property="og:description" content="کل گیم‌سنتر در یک فایل پایتون؛ رابط فارسی به سبک PS5، نسخه اندروید آفلاین، فروشگاه، حساب دفتری و گزارش مالی لحظه‌ای.">
+<meta property="og:image" content="https://imtaha2zoo.github.io/Tekaf_center/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox="0 0 48 48" aria-hidden="true" focusable="false"%3E%3Cdefs%3E%3Crect width="48" height="48" fill="%2304060d"/%3E%3ClinearGradient id="tkG" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"%3E%3Cstop offset="0" stop-color="%234f8dff"/%3E%3Cstop offset=".5" stop-color="%2362e6ff"/%3E%3Cstop offset="1" stop-color="%2325d3b2"/%3E%3C/linearGradient%3E%3ClinearGradient id="tkP" x1="10" y1="12" x2="38" y2="38" gradientUnits="userSpaceOnUse"%3E%3Cstop offset="0" stop-color="%23ffffff"/%3E%3Cstop offset="1" stop-color="%23d8f4ff"/%3E%3C/linearGradient%3E%3CclipPath id="tkC"%3E%3Crect x="1.5" y="1.5" width="45" height="45" rx="13.5"/%3E%3C/clipPath%3E%3C/defs%3E%3Crect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="url(%23tkG)"/%3E%3Cellipse cx="24" cy="5.5" rx="21" ry="10" fill="rgba(255,255,255,.30)" clip-path="url(%23tkC)"/%3E%3Crect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/%3E%3Cpath d="M16 13h16c6.6 0 12 5.4 12 12v3c0 5-4 9-9 9-3.2 0-5.4-1.5-7.4-3.6-.9-.9-1.7-1.4-3.6-1.4s-2.7.5-3.6 1.4C18.4 35.5 16.2 37 13 37c-5 0-9-4-9-9v-3c0-6.6 5.4-12 12-12z" fill="url(%23tkP)"/%3E%3Cg fill="url(%23tkG)"%3E%3Crect x="8.5" y="23.3" width="10" height="3.4" rx="1.7"/%3E%3Crect x="11.8" y="20" width="3.4" height="10" rx="1.7"/%3E%3Ccircle cx="34.5" cy="21.2" r="2.05"/%3E%3Ccircle cx="38.3" cy="25" r="2.05"/%3E%3Ccircle cx="34.5" cy="28.8" r="2.05"/%3E%3Ccircle cx="30.7" cy="25" r="2.05"/%3E%3Ccircle cx="21.6" cy="17.2" r="1.15"/%3E%3Ccircle cx="26.4" cy="17.2" r="1.15"/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://v2.fontcdn.ir" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Vazirmatn-Var.woff2">
+<link rel="preload" as="image" href="screenshots/boot.jpg" fetchpriority="high">
+
 <style>
+/* ===================== FONT ===================== */
+/* ۱) اصلی: فونت variable ساب‌ست‌شده از خود سایت (docs/fonts) — هم‌سرعت با خود صفحه، بدون CDN خارجی
+   ۲) یدک: همان فونت variable روی jsDelivr — فقط اگر فایل محلی در دسترس نبود */
+@font-face{
+  font-family:Vazirmatn;
+  src:url("fonts/Vazirmatn-Var.woff2") format("woff2-variations"),
+      url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2") format("woff2-variations");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+/* ۳) پشتیبان ایرانی: وزیرمتن از fontcdn.ir — فقط وقتی هیچ‌کدام از دو مورد بالا لود نشود استفاده می‌شود */
+@font-face{font-family:"Vazirmatn IR";font-style:normal;font-weight:400;font-display:swap;
+  src:url("https://v2.fontcdn.ir/a/g5QHxT9oB3zJnqCDo-Yopw.woff2") format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn IR";font-style:normal;font-weight:400;font-display:swap;
+  src:url("https://v2.fontcdn.ir/a/D32QWIzFYuQatiW6wMaKww.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+FEFF,U+FFFD}
+@font-face{font-family:"Vazirmatn IR";font-style:normal;font-weight:700;font-display:swap;
+  src:url("https://v2.fontcdn.ir/a/Xdcdek_bfHEUHClnZh8DRg.woff2") format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn IR";font-style:normal;font-weight:700;font-display:swap;
+  src:url("https://v2.fontcdn.ir/a/urUlKJzJ7L05o9v__vT8uA.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+FEFF,U+FFFD}
+@font-face{font-family:"Vazirmatn IR";font-style:normal;font-weight:900;font-display:swap;
+  src:url("https://v2.fontcdn.ir/a/_dd5vWImulwbyzxkc3oohw.woff2") format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn IR";font-style:normal;font-weight:900;font-display:swap;
+  src:url("https://v2.fontcdn.ir/a/9_4xJdzjoVOQ2QOg5gTBuw.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+FEFF,U+FFFD}
+
+/* ===================== TOKENS ===================== */
 :root{
-  --bg:#070a12;
-  --bg2:#0b111f;
-  --panel:rgba(255,255,255,.045);
-  --panel-line:rgba(255,255,255,.09);
-  --txt:#e9edf5;
-  --muted:#98a2b8;
-  --blue:#4f8dff;
-  --teal:#25d3b2;
-  --grad:linear-gradient(120deg,#4f8dff,#25d3b2);
-  --radius:18px;
+  --txt:#edf4ff;--muted:#9aa8c2;
+  --blue:#4f8dff;--cyan:#62e6ff;--teal:#25d3b2;--danger:#ff9d7a;
+  --grad:linear-gradient(120deg,#4f8dff 0%,#62e6ff 50%,#25d3b2 100%);
+  --grad2:linear-gradient(135deg,rgba(79,141,255,.22),rgba(98,230,255,.12),rgba(37,211,178,.16));
+  --r:26px;--r-sm:18px;--r-xs:12px;
+  --ease:cubic-bezier(.18,.88,.22,1);
+  --pfade:1;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===================== BASE ===================== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  background:#04060d;scroll-behavior:auto;scroll-padding-top:96px;
+  -webkit-text-size-adjust:100%;
+  scrollbar-width:none;              /* حذف اسکرول‌بار نیتیو فایرفاکس */
+  /* فیکس باگ شیفت افقی: نورهای دکوراتیو نباید اسکرول افقی بسازند */
+  overflow-x:hidden;overflow-x:clip;
+}
+html::-webkit-scrollbar{width:0;height:0;display:none} /* حذف اسکرول‌بار نیتیو کروم */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
 body{
-  font-family:Vazirmatn,Tahoma,'Segoe UI',sans-serif;
-  background:var(--bg);color:var(--txt);
-  line-height:1.9;overflow-x:hidden;
-}
-::selection{background:rgba(79,141,255,.35)}
-a{color:inherit;text-decoration:none}
-
-/* ---------- nav ---------- */
-nav{
-  position:fixed;inset-inline:0;top:0;z-index:50;
-  background:rgba(7,10,18,.72);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--panel-line);
-}
-.nav-in{
-  max-width:1120px;margin:0 auto;padding:14px 22px;
-  display:flex;align-items:center;gap:26px;
-}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:.2px}
-.logo .dot{
-  width:34px;height:34px;border-radius:10px;background:var(--grad);
-  display:grid;place-items:center;flex:0 0 auto;
-  box-shadow:0 6px 18px rgba(79,141,255,.4);
-}
-.logo .dot svg{width:20px;height:20px}
-.nav-links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-.nav-links a{
-  padding:7px 14px;border-radius:999px;font-size:13.5px;color:var(--muted);
-  transition:color .2s,background .2s;
-}
-.nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.07)}
-.gh-btn{
-  display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
-  border:1px solid var(--panel-line);font-size:13.5px;font-weight:700;
-  transition:border-color .2s,background .2s;
-}
-.gh-btn:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
-.gh-btn svg{width:16px;height:16px}
-@media(max-width:760px){.nav-links{display:none}}
-
-/* ---------- hero ---------- */
-.hero{
   position:relative;min-height:100vh;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:120px 22px 90px;overflow:hidden;
+  font-family:Vazirmatn,"Vazirmatn IR",Tahoma,"Segoe UI",sans-serif;
+  color:var(--txt);line-height:1.9;overflow-x:hidden;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  /* کل متن غیرقابل‌انتخاب تا کادر آبی انتخاب/لمس نیاید؛ کپی با دابل‌کلیک انجام می‌شود */
+  -webkit-user-select:none;-moz-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+  background-color:#000;
+  background-image:linear-gradient(180deg,
+    #0b1428 0%,#0a1327 7%,#091125 15%,#080f20 24%,#070d1b 34%,
+    #060a16 45%,#050810 57%,#04060c 69%,#030408 80%,#010204 90%,#000 100%);
+  background-repeat:no-repeat;background-attachment:scroll;background-size:100% 100%;
 }
-#particles{position:absolute;inset:0;width:100%;height:100%}
-.glow{
-  position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;
+::selection{background:transparent} /* بدون هایلایت آبی هنگام انتخاب */
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;pointer-events:none}
+.gal img,.phone-mock img,.arch-img img{pointer-events:auto}
+
+/* ===================== AURA / GRID / PARTICLES ===================== */
+.aura{
+  position:absolute;top:0;left:0;right:0;height:min(2400px,210vh);z-index:0;
+  pointer-events:none;overflow-x:clip;overflow-y:visible; /* بیرون‌زدگی افقی نورها بریده می‌شود تا صفحه شیفت نکند */
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 34%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.22) 78%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 34%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.22) 78%,transparent 100%);
 }
-.glow.g1{width:520px;height:520px;background:#4f8dff;top:-140px;inset-inline-start:-120px}
-.glow.g2{width:460px;height:460px;background:#25d3b2;bottom:-160px;inset-inline-end:-100px;opacity:.35}
-.hero-in{position:relative;z-index:2;max-width:900px}
+.aura .glow{position:absolute;border-radius:50%;filter:blur(94px);will-change:transform;transform:translateZ(0)}
+.aura .g1{width:min(760px,120vw);height:min(760px,120vw);background:#4f8dff;opacity:.40;top:-16vh;right:-18vw;animation:floatGlow 15s var(--ease) infinite alternate}
+.aura .g2{width:min(680px,110vw);height:min(680px,110vw);background:#25d3b2;opacity:.24;top:6vh;left:-16vw;animation:floatGlow 18s var(--ease) infinite alternate-reverse}
+.aura .g3{width:min(620px,100vw);height:min(620px,100vw);background:#8d6bff;opacity:.16;top:62vh;right:34vw;animation:floatGlow 21s var(--ease) infinite alternate}
+.aura .g4{width:min(560px,96vw);height:min(560px,96vw);background:#2f7bff;opacity:.10;top:118vh;right:-8vw;animation:floatGlow 24s var(--ease) infinite alternate-reverse}
+@keyframes floatGlow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(28px,26px,0) scale(1.07)}}
+.grid-l{
+  position:absolute;top:0;left:0;right:0;height:min(2400px,210vh);z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.020) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 46%,transparent 86%);
+          mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 46%,transparent 86%);
+}
+#particles{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:var(--pfade);transition:opacity .4s linear}
+nav,header,.stats,section,footer,#lightbox,.mobile-menu,#toTop,.detail,.copy-menu{position:relative;z-index:3}
+
+/* ===================== SPOTLIGHT DIM ===================== */
+#spot{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent 0,rgba(2,4,9,.0) 120px,rgba(2,4,9,.50) 520px,rgba(2,4,9,.62) 100%);
+  opacity:0;transition:opacity .3s var(--ease);
+}
+body.spot #spot{opacity:1}
+.spot-on{z-index:6!important}
+
+/* ===================== GLASS ===================== */
+.glass{
+  position:relative;border-radius:var(--r);overflow:hidden;
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.20),transparent 46%),
+    radial-gradient(ellipse at 82% 100%,rgba(37,211,178,.07),transparent 38%),
+    linear-gradient(145deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.042) 62%,rgba(255,255,255,.026) 100%);
+  border:1px solid rgba(255,255,255,.15);
+  border-top-color:rgba(255,255,255,.29);border-left-color:rgba(255,255,255,.21);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),inset 0 -0.5px 0 rgba(255,255,255,.07),0 20px 60px rgba(0,0,0,.26),0 6px 18px rgba(0,0,0,.16),0 10px 44px -18px rgba(79,141,255,.38);
+  -webkit-backdrop-filter:blur(24px) saturate(180%) brightness(1.05);backdrop-filter:blur(24px) saturate(180%) brightness(1.05);
+  isolation:isolate;
+}
+.glass::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.50) 30%,rgba(255,255,255,.64) 50%,rgba(255,255,255,.50) 70%,transparent 100%);
+}
+/* درخشش عبوری هنگام هاور — حس شیشه‌ای برجسته (بدون وابستگی به backdrop-filter) */
+.glass.lift::before{
+  content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none;
+  background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.13) 34%,rgba(255,255,255,.30) 43%,transparent 56%);
+  transform:translateX(130%) skewX(-14deg);
+  transition:transform .85s var(--ease);
+}
+.glass.lift:hover::before,.glass.lift:focus-visible::before{transform:translateX(-130%) skewX(-14deg)}
+/* اگر مرورگر backdrop-filter ندارد، شیشه با پس‌زمینه پرکننده شبیه‌سازی می‌شود تا خالی به نظر نرسد */
+@supports not ((backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px))){
+  .glass,.eyebrow,.badge,.burger,.btn.ghost,#toTop,.mm-in{background-color:rgba(12,17,32,.86)}
+}
+
+/* ===================== LIFT (نور بیشتر + جلو آمدن با ۳۰ms) ===================== */
+.lift{
+  filter:brightness(1);transform:translate3d(0,0,0) scale(1);
+  transition:filter .16s linear,box-shadow .42s var(--ease),border-color .3s var(--ease),transform .52s var(--ease) 30ms;
+}
+.lift:hover,.lift:focus-visible{
+  filter:brightness(1.2);transform:translate3d(0,-7px,0) scale(1.014);
+  border-color:rgba(143,179,255,.5);
+  box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 0 1px rgba(143,179,255,.22),0 0 34px rgba(98,230,255,.18),inset 0 1.5px 0 rgba(255,255,255,.32);
+}
+
+/* ===================== CUSTOM SCROLLBAR — سمت راست صفحه ===================== */
+.scrollbar{
+  position:fixed;top:12px;bottom:12px;right:6px;width:10px;z-index:90;
+  pointer-events:none;opacity:0;transition:opacity .45s var(--ease);
+}
+.scrollbar.ready{opacity:.55}
+.scrollbar.active{opacity:1}
+/* وقتی منو/لایت‌باکس/پنل باز است، اسکرول‌بار مخفی می‌شود تا روی رابط نیاید */
+body.ui-lock .scrollbar{opacity:0!important;pointer-events:none!important}
+.scrollbar .track{
+  position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:auto;cursor:pointer;
+  background:linear-gradient(270deg,rgba(255,255,255,.10) 0,rgba(255,255,255,.035) 2px,transparent 2px,transparent 100%);
+  border-radius:999px;
+}
+.scroll-thumb{
+  position:absolute;top:0;left:0;width:10px;border-radius:999px;cursor:grab;pointer-events:auto;
+  background:linear-gradient(180deg,#ffffff,#d4ecff 45%,#9fd0ff 100%);
+  box-shadow:0 0 10px rgba(150,205,255,.85),0 0 22px rgba(98,230,255,.5),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 4px rgba(79,141,255,.4);
+  transition:box-shadow .25s var(--ease),width .2s var(--ease),transform .16s ease-out;
+}
+.scroll-thumb:hover,.scroll-thumb.drag{width:12px;box-shadow:0 0 16px rgba(180,225,255,.95),0 0 32px rgba(98,230,255,.7),inset 0 1px 2px rgba(255,255,255,1)}
+.scroll-thumb.drag{cursor:grabbing}
+@media(max-width:600px){.scrollbar{right:3px;width:8px}.scroll-thumb{width:8px}}
+
+/* ===================== NAV (باگ سرریز رفع شد) ===================== */
+nav{position:fixed;left:0;right:0;top:0;z-index:60;padding:0}
+.nav-in{max-width:1140px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+@media(min-width:1025px){
+  nav{padding:14px 18px 0}
+  .nav-in{
+    width:min(1140px,calc(100% - 40px));padding:10px 14px 10px 10px;border-radius:999px;
+    background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.16),transparent 50%),linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.26);
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 18px 46px rgba(0,0,0,.36);
+    -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+    animation:navFloat 6.5s var(--ease) infinite;will-change:transform;overflow:hidden;
+  }
+}
+@keyframes navFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,7px,0)}}
+@media(max-width:1024px){
+  nav{background:rgba(5,8,18,.60);border-bottom:1px solid rgba(255,255,255,.08);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+  .nav-in{padding:11px 16px;gap:12px}
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap;flex:0 0 auto}
+.logo .brand-mark{width:37px;height:37px;flex:0 0 auto;
+  filter:drop-shadow(0 6px 18px rgba(79,141,255,.5)) drop-shadow(0 0 20px rgba(98,230,255,.25));
+  transition:filter .35s var(--ease),transform .5s var(--ease) 30ms}
+.logo:hover .brand-mark{filter:drop-shadow(0 8px 22px rgba(79,141,255,.65)) drop-shadow(0 0 30px rgba(98,230,255,.45));transform:translateY(-2px) rotate(-3deg)}
+.nav-links{display:flex;gap:2px;margin-right:auto;flex-wrap:nowrap;min-width:0}
+.nav-links a{
+  padding:7px 12px;border-radius:999px;font-size:13px;color:var(--muted);white-space:nowrap;filter:brightness(1);
+  transition:color .18s linear,background .3s var(--ease),transform .4s var(--ease) 30ms;
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.085);transform:translate3d(0,-2px,0)}
+.gh-btn{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.15);background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  font-size:13px;font-weight:800;filter:brightness(1);
+  transition:filter .16s linear,border-color .3s var(--ease),background .3s var(--ease),box-shadow .4s var(--ease),transform .5s var(--ease) 30ms;
+}
+.gh-btn:hover{filter:brightness(1.2);transform:translate3d(0,-3px,0) scale(1.02);border-color:rgba(143,179,255,.46);box-shadow:0 16px 36px rgba(0,0,0,.3),0 0 22px rgba(98,230,255,.2)}
+.gh-btn svg{width:16px;height:16px}
+@media(max-width:1024px){.nav-links{display:none}.gh-btn{display:none}}
+
+/* همبرگری */
+.burger{
+  display:none;position:relative;width:44px;height:44px;flex:0 0 auto;margin-right:auto;border-radius:15px;
+  border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px rgba(0,0,0,.3);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);cursor:pointer;
+  transition:transform .5s var(--ease),background .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+@media(max-width:1024px){.burger{display:block}}
+.burger:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px rgba(0,0,0,.34),0 0 20px rgba(98,230,255,.25)}
+.burger .bl{position:absolute;left:50%;top:50%;width:19px;height:2px;border-radius:2px;background:#e3ecff;margin-left:-9.5px;
+  transition:transform .45s var(--ease),opacity .25s linear,width .35s var(--ease)}
+.burger .b1{transform:translateY(-7px)}
+.burger .b2{transform:translateY(0)}
+.burger .b3{transform:translateY(7px)}
+.burger.open{transform:rotate(180deg);border-color:rgba(143,179,255,.5)}
+.burger.open .b1{transform:translateY(0) rotate(45deg)}
+.burger.open .b2{opacity:0;width:4px}
+.burger.open .b3{transform:translateY(0) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:88px 20px 28px;
+  background:rgba(3,5,11,.74);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
+  opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s;
+}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mm-in{width:100%;max-width:420px;padding:16px;border-radius:28px}
+.mm-in a{
+  display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:17px;font-size:15px;font-weight:800;color:#dce8ff;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);margin-bottom:8px;opacity:0;transform:translateY(14px);
+  transition:opacity .4s var(--ease),transform .4s var(--ease),background .25s linear}
+.mobile-menu.open .mm-in a{opacity:1;transform:translateY(0)}
+.mm-in a:active{background:rgba(255,255,255,.09)}
+.mm-in a span.ar{color:var(--teal);font-size:18px;line-height:1}
+.mm-in .mm-cta{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:17px;font-weight:900;font-size:15px;background:var(--grad);color:#04121b;opacity:0;transform:translateY(14px);
+  transition:opacity .4s var(--ease) .26s,transform .4s var(--ease) .26s}
+.mobile-menu.open .mm-cta{opacity:1;transform:translateY(0)}
+
+/* ===================== HERO ===================== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 74px}
+.hero-in{position:relative;z-index:2;max-width:940px;width:100%}
 .eyebrow{
   display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;
-  border:1px solid rgba(79,141,255,.35);background:rgba(79,141,255,.08);
-  font-size:13.5px;color:#9db9ff;font-weight:700;margin-bottom:26px;
-}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;
-  animation:pulse 2.2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
-h1{
-  font-size:clamp(42px,8vw,76px);font-weight:900;line-height:1.25;
-  background:linear-gradient(180deg,#fff 30%,#a9b6d4);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  margin-bottom:6px;
-}
-.hero p.lead{
-  font-size:clamp(15px,2.2vw,18.5px);color:var(--muted);max-width:640px;margin:14px auto 0;
-}
+  border:1px solid rgba(143,179,255,.33);background:linear-gradient(135deg,rgba(79,141,255,.13),rgba(37,211,178,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);font-size:13.2px;color:#b8cbff;font-weight:800;margin-bottom:22px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--teal);box-shadow:0 0 0 6px rgba(37,211,178,.12),0 0 20px rgba(37,211,178,.82);animation:pulse 2.4s infinite var(--ease)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.44;transform:scale(.70)}}
+
+h1{font-size:clamp(34px,6.6vw,66px);font-weight:900;line-height:1.26;letter-spacing:-.8px;min-height:calc(2.52em);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.typeline{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px}
+.brandline{position:relative;display:inline-block}
+#typed{background:linear-gradient(180deg,#fff 18%,#c8d6f6 56%,#8fb3ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 12px 34px rgba(79,141,255,.17))}
+#typed.feat{font-size:.68em;letter-spacing:-.3px}
+.shine{
+  position:absolute;top:0;right:0;bottom:0;left:0;color:#fff;-webkit-text-fill-color:#fff;opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 0 22px rgba(255,255,255,.55);
+  -webkit-mask-image:linear-gradient(104deg,transparent 42%,#000 50%,transparent 58%);mask-image:linear-gradient(104deg,transparent 42%,#000 50%,transparent 58%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat; /* فیکس حروف سفید اضافه: تکرار پیش‌فرض ماسک، نوار سفید را همیشه روی متن نگه می‌داشت */
+  -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:170% 0;mask-position:170% 0}
+.shine.on{opacity:1;animation:shineSweep 1.15s var(--ease) forwards}
+@keyframes shineSweep{from{-webkit-mask-position:170% 0;mask-position:170% 0}to{-webkit-mask-position:-70% 0;mask-position:-70% 0}}
+.caret{display:inline-block;width:3px;height:.96em;margin-right:7px;border-radius:2px;background:linear-gradient(180deg,#9fd4ff,#25d3b2);box-shadow:0 0 16px rgba(98,230,255,.8);animation:caretBlink 1.05s infinite;vertical-align:-.06em}
+@keyframes caretBlink{0%{opacity:1}42%{opacity:1}50%{opacity:.08}92%{opacity:.08}100%{opacity:1}}
+
+.hero p.lead{font-size:clamp(14.5px,2.1vw,18px);color:var(--muted);max-width:660px;margin:14px auto 0}
 .hero p.lead b{color:var(--txt)}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+/* ===================== BUTTONS ===================== */
 .btn{
-  display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:14px;
-  font-size:15px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;
-}
-.btn.primary{background:var(--grad);color:#04121b;box-shadow:0 10px 30px rgba(79,141,255,.35)}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(79,141,255,.5)}
-.btn.ghost{border:1px solid var(--panel-line);color:var(--txt);background:rgba(255,255,255,.03)}
-.btn.ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
-.btn svg{width:18px;height:18px}
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 28px;border-radius:var(--r-sm);
+  font-size:15px;font-weight:900;cursor:pointer;overflow:hidden;filter:brightness(1);
+  transform:translate3d(var(--dx,0px),calc(var(--dy,0px) + var(--hy,0px)),0) scale(var(--sc,1));
+  transition:filter .16s linear,box-shadow .42s var(--ease),background .34s var(--ease),border-color .34s var(--ease),transform 2.4s cubic-bezier(.45,0,.25,1)}
+.btn.hoverable:hover,.btn.hoverable:focus-visible{--hy:-7px;--sc:1.022;filter:brightness(1.18);
+  transition:filter .16s linear,box-shadow .42s var(--ease),transform .5s var(--ease) 30ms}
+.btn:active{--sc:.985}
+.btn::before{content:"";position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.34) 18%,transparent 36%);transform:translateX(120%) skewX(-18deg);transition:transform .64s var(--ease);pointer-events:none}
+.btn:hover::before{transform:translateX(-120%) skewX(-18deg)}
+.btn.primary{background:radial-gradient(circle at 24% 12%,rgba(255,255,255,.66),transparent 20%),var(--grad);color:#04121b;box-shadow:0 16px 40px rgba(79,141,255,.34),inset 0 1px 0 rgba(255,255,255,.54),inset 0 -3px 8px rgba(8,48,88,.30)}
+.btn.primary:hover{box-shadow:0 26px 58px rgba(79,141,255,.5),0 0 30px rgba(98,230,255,.4),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(8,48,88,.26)}
+.btn.ghost{border:1px solid rgba(255,255,255,.15);color:var(--txt);background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.034));box-shadow:0 14px 34px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 6px rgba(0,0,0,.24);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.btn.ghost:hover{border-color:rgba(143,179,255,.44);box-shadow:0 22px 50px rgba(0,0,0,.3),0 0 24px rgba(98,230,255,.22)}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
 
-/* ---------- badges + stats ---------- */
-.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:38px}
-.badge{
-  padding:7px 16px;border-radius:999px;font-size:12.5px;font-weight:700;color:#c8d3ea;
-  border:1px solid var(--panel-line);background:var(--panel);
-}
-.badge em{color:var(--teal);font-style:normal;margin-inline-start:6px}
-.stats{
-  max-width:980px;margin:70px auto 0;padding:0 22px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:2;
-}
-.stat{
-  background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);
-  padding:22px 14px;text-align:center;
-}
-.stat b{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;color:#fff}
-.stat span{font-size:12.5px;color:var(--muted)}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* ===================== BADGES + STATS ===================== */
+.badges{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.badge{padding:7px 14px;border-radius:999px;font-size:12.4px;font-weight:800;color:#cfdbf3;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.032));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.badge em{color:var(--teal);font-style:normal;margin-right:6px}
+.stats{max-width:980px;margin:52px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stat{border-radius:var(--r);padding:22px 12px;text-align:center}
+.stat b{display:block;font-size:clamp(24px,4.6vw,36px);font-weight:900;color:#fff;line-height:1.3;font-variant-numeric:tabular-nums;direction:ltr}
+.stat b .ch{display:inline-block;min-width:.64em;text-align:center;transition:opacity .12s linear,filter .12s linear}
+.stat b .ch.scram{color:#7fd9ff;opacity:.72;filter:blur(.4px)}
+.stat span{font-size:12.3px;color:var(--muted)}
 
-/* ---------- sections ---------- */
-section{max-width:1120px;margin:0 auto;padding:90px 22px 0}
-.sec-head{text-align:center;margin-bottom:48px}
-.sec-head .kicker{
-  font-size:13px;font-weight:800;color:var(--teal);letter-spacing:1px;margin-bottom:10px;
-}
-.sec-head h2{font-size:clamp(26px,4.5vw,40px);font-weight:900}
-.sec-head p{color:var(--muted);max-width:620px;margin:12px auto 0;font-size:15px}
+/* ===================== SECTIONS ===================== */
+section{max-width:1120px;margin:0 auto;padding:88px 20px 0}
+/* بهینه‌سازی: بخش‌های پایین صفحه تا نزدیک‌شدن رندر نمی‌شوند */
+#how,#why,#android,#gallery,#run,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.sec-head{text-align:center;margin-bottom:46px}
+.sec-head .kicker{font-size:12.8px;font-weight:900;color:var(--teal);letter-spacing:1px;margin-bottom:10px}
+.sec-head h2{font-size:clamp(24px,4.8vw,42px);font-weight:900;line-height:1.45}
+.sec-head p{color:var(--muted);max-width:645px;margin:12px auto 0;font-size:14.6px}
 
-/* features */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{
-  background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);
-  padding:26px 22px;transition:transform .25s,border-color .25s,background .25s;position:relative;overflow:hidden;
-}
-.card:hover{transform:translateY(-4px);border-color:rgba(79,141,255,.45);background:rgba(255,255,255,.06)}
-.card .ic{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;
-  background:linear-gradient(135deg,rgba(79,141,255,.18),rgba(37,211,178,.15));
-  border:1px solid rgba(79,141,255,.3);
-}
-.card .ic svg{width:23px;height:23px;stroke:#8fb3ff}
-.card h3{font-size:16.5px;font-weight:800;margin-bottom:8px}
-.card p{font-size:13.5px;color:var(--muted)}
-@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{padding:26px 22px;cursor:pointer}
+.card .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;margin-bottom:15px;background:var(--grad2);border:1px solid rgba(143,179,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.card .ic svg{width:24px;height:24px;stroke:#a9c4ff}
+.card h3{font-size:16.3px;font-weight:900;margin-bottom:8px}
+.card p{font-size:13.4px;color:var(--muted)}
+.card .more-hint{margin-top:12px;font-size:11.6px;font-weight:800;color:#8fb3ff;display:inline-flex;align-items:center;gap:5px;opacity:.75;transition:opacity .25s,gap .3s var(--ease)}
+.card:hover .more-hint{opacity:1;gap:9px}
+.card .more-hint svg{width:13px;height:13px;stroke:#8fb3ff}
 
-/* how it works */
-.steps{display:grid;gap:14px;max-width:820px;margin:0 auto}
-.step{
-  display:flex;gap:18px;align-items:flex-start;
-  background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);
-  padding:20px 22px;position:relative;
-}
-.step .num{
-  flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--grad);
-  color:#04121b;font-weight:900;font-size:16px;display:grid;place-items:center;
-  box-shadow:0 6px 16px rgba(79,141,255,.3);
-}
-.step h3{font-size:15.5px;font-weight:800;margin-bottom:4px}
-.step p{font-size:13.5px;color:var(--muted)}
-.arch-img{
-  margin-top:34px;background:var(--panel);border:1px solid var(--panel-line);
-  border-radius:var(--radius);padding:18px;text-align:center;
-}
-.arch-img img{max-width:100%;border-radius:12px;display:block;margin:0 auto}
-.arch-img figcaption{font-size:12.5px;color:var(--muted);margin-top:12px}
+.steps{display:grid;gap:13px;max-width:850px;margin:0 auto}
+.step{display:flex;gap:16px;align-items:flex-start;padding:19px 20px;cursor:pointer}
+.step .num{flex:0 0 auto;width:42px;height:42px;border-radius:15px;background:radial-gradient(circle at 26% 18%,rgba(255,255,255,.64),transparent 20%),var(--grad);color:#04121b;font-weight:900;font-size:16px;display:grid;place-items:center;box-shadow:0 8px 22px rgba(79,141,255,.28)}
+.step h3{font-size:15.3px;font-weight:900;margin-bottom:4px}
+.step p{font-size:13.4px;color:var(--muted)}
+.arch-img{margin-top:32px;padding:16px;text-align:center;border-radius:var(--r)}
+.arch-img img{border-radius:var(--r-sm);display:block;margin:0 auto;box-shadow:0 18px 64px rgba(0,0,0,.32)}
+.arch-img figcaption{font-size:12.4px;color:var(--muted);margin-top:12px}
 
-/* fastapi */
-.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.reason{
-  background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);
-  padding:22px;border-inline-start:3px solid var(--blue);
-}
-.reason h3{font-size:15.5px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-.reason h3 i{
-  font-style:normal;flex:0 0 auto;width:26px;height:26px;border-radius:8px;font-size:12.5px;
-  background:rgba(79,141,255,.15);color:#8fb3ff;display:grid;place-items:center;font-weight:900;
-}
-.reason p{font-size:13.5px;color:var(--muted)}
-@media(max-width:760px){.reasons{grid-template-columns:1fr}}
-.tbl-wrap{
-  margin-top:30px;border:1px solid var(--panel-line);border-radius:var(--radius);overflow:hidden;
-  background:var(--panel);
-}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:13px 16px;text-align:right;border-bottom:1px solid rgba(255,255,255,.06)}
-th{
-  background:rgba(255,255,255,.05);font-weight:800;font-size:13px;color:#cdd6e8;
-}
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.reason{padding:22px;border-radius:var(--r);border-right:3px solid var(--blue);cursor:pointer}
+.reason h3{font-size:15.3px;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.reason h3 i{font-style:normal;flex:0 0 auto;width:28px;height:28px;border-radius:10px;font-size:12.4px;background:rgba(79,141,255,.16);color:#9fc0ff;display:grid;place-items:center;font-weight:900}
+.reason p{font-size:13.4px;color:var(--muted)}
+.tbl-wrap{margin-top:28px;border-radius:var(--r);overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.3px;min-width:520px}
+th,td{padding:13px 15px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07)}
+th{background:rgba(255,255,255,.06);font-weight:900;font-size:12.8px;color:#d7e2f5}
 tr:last-child td{border-bottom:none}
-td.yes{color:var(--teal);font-weight:700}
-td.no{color:#ff9d7a}
-.when{margin-top:26px;background:rgba(37,211,178,.06);border:1px solid rgba(37,211,178,.25);
-  border-radius:var(--radius);padding:22px 24px}
-.when h3{font-size:15.5px;font-weight:800;color:var(--teal);margin-bottom:10px}
+td.yes{color:var(--teal);font-weight:900}
+td.no{color:var(--danger)}
+.when{margin-top:24px;padding:22px;border-radius:var(--r);background:linear-gradient(145deg,rgba(37,211,178,.10),rgba(255,255,255,.035));border:1px solid rgba(37,211,178,.24)}
+.when h3{font-size:15.3px;font-weight:900;color:var(--teal);margin-bottom:10px}
 .when ul{list-style:none}
-.when li{font-size:13.5px;color:var(--muted);padding-inline-start:20px;position:relative;margin-bottom:6px}
-.when li::before{content:"";position:absolute;inset-inline-start:2px;top:11px;width:7px;height:7px;
-  border-radius:50%;background:var(--teal)}
+.when li{font-size:13.4px;color:var(--muted);padding-right:20px;position:relative;margin-bottom:6px}
+.when li::before{content:"";position:absolute;right:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px rgba(37,211,178,.64)}
 
-/* android */
-.android{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-@media(max-width:820px){.android{grid-template-columns:1fr}}
-.android ul{list-style:none;margin-top:16px}
-.android li{
-  display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:14px;color:#c9d3e6;
-  border-bottom:1px dashed rgba(255,255,255,.06);
-}
+.android{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+.android ul{list-style:none;margin-top:14px}
+.android li{display:flex;gap:11px;align-items:flex-start;padding:10px 0;font-size:13.8px;color:#cbd7ec;border-bottom:1px dashed rgba(255,255,255,.07)}
 .android li:last-child{border-bottom:none}
 .android li svg{width:20px;height:20px;stroke:var(--teal);flex:0 0 auto;margin-top:5px}
-.phone-mock{
-  background:linear-gradient(160deg,#101828,#0a0f1c);border:1px solid var(--panel-line);
-  border-radius:26px;padding:14px;max-width:300px;margin:0 auto;
-  box-shadow:0 24px 60px rgba(0,0,0,.5);
-}
-.phone-mock .scr{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
-.phone-mock img{display:block;width:100%}
-.phone-mock .cap{padding:12px 8px 4px;text-align:center;font-size:12px;color:var(--muted)}
+.phone-mock{padding:13px;max-width:300px;margin:0 auto;border-radius:var(--r);box-shadow:0 28px 80px rgba(0,0,0,.46)}
+.phone-mock .scr{border-radius:var(--r-sm);overflow:hidden;border:1px solid rgba(255,255,255,.10);background:#070a12}
+.phone-mock img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top}
+.phone-mock .cap{padding:11px 8px 3px;text-align:center;font-size:11.8px;color:var(--muted)}
 
-/* run */
-.term{
-  max-width:640px;margin:0 auto;background:#05070d;border:1px solid var(--panel-line);
-  border-radius:14px;overflow:hidden;
-}
-.term .bar{
-  display:flex;align-items:center;gap:8px;padding:11px 16px;background:rgba(255,255,255,.04);
-  border-bottom:1px solid var(--panel-line);
-}
-.term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term{max-width:660px;margin:0 auto;border-radius:var(--r);overflow:hidden;background:rgba(3,6,13,.76);border:1px solid rgba(255,255,255,.11);box-shadow:0 24px 80px rgba(0,0,0,.38)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:11px 15px;background:rgba(255,255,255,.055);border-bottom:1px solid rgba(255,255,255,.10)}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block;flex:0 0 auto}
 .term .bar i:nth-child(1){background:#ff5f57}
 .term .bar i:nth-child(2){background:#febc2e}
 .term .bar i:nth-child(3){background:#28c840}
-.term .bar span{margin-inline-start:auto;font-size:11.5px;color:var(--muted);direction:ltr}
-.term pre{
-  direction:ltr;text-align:left;padding:18px 20px;font-size:14px;line-height:2;
-  font-family:Consolas,Menlo,monospace;color:#d7e2f5;
-}
-.term pre .c{color:#5f6b85}
+.term .bar span{margin-right:auto;font-size:11.4px;color:var(--muted);direction:ltr}
+.term pre{direction:ltr;text-align:left;padding:17px 18px;font-size:13.6px;line-height:2.05;font-family:Consolas,Menlo,monospace;color:#d7e2f5;overflow-x:auto}
+.term pre .c{color:#64718d}
 .term pre .p{color:var(--teal)}
-.copy{
-  margin-inline-start:12px;padding:3px 12px;border-radius:8px;font-size:11.5px;font-weight:700;
-  background:rgba(255,255,255,.08);border:1px solid var(--panel-line);color:var(--muted);
-  cursor:pointer;transition:background .2s,color .2s;
-}
-.copy:hover{color:#fff;background:rgba(255,255,255,.14)}
+.copy{margin-right:10px;padding:3px 11px;border-radius:var(--r-xs);font-size:11.4px;font-weight:900;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--muted);cursor:pointer;filter:brightness(1);transition:filter .16s linear,background .25s,transform .4s var(--ease) 30ms}
+.copy:hover{color:#fff;filter:brightness(1.3);background:rgba(255,255,255,.15);transform:translateY(-2px)}
 
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gal a{
-  display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--panel-line);
-  position:relative;transition:transform .25s,border-color .25s;
-}
-.gal a:hover{transform:scale(1.02);border-color:rgba(79,141,255,.5)}
-.gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.gal a span{
-  position:absolute;inset-inline:0;bottom:0;padding:26px 14px 10px;font-size:12.5px;font-weight:700;
-  background:linear-gradient(transparent,rgba(5,8,14,.9));text-align:center;
-}
-@media(max-width:820px){.gal{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.gal{grid-template-columns:1fr}}
-#lightbox{
-  position:fixed;inset:0;z-index:100;background:rgba(4,6,11,.92);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out;
-}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.gal a{display:block;position:relative;overflow:hidden;border-radius:var(--r);border:1px solid rgba(255,255,255,.12);cursor:zoom-in}
+.gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s var(--ease) 30ms}
+.gal a:hover img{transform:scale(1.055)}
+.gal a span{position:absolute;left:0;right:0;bottom:0;padding:32px 12px 10px;font-size:12.3px;font-weight:900;text-align:center;background:linear-gradient(transparent,rgba(3,5,10,.93))}
+
+#lightbox{position:fixed;top:0;right:0;bottom:0;left:0;z-index:110;background:rgba(2,4,8,.93);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:22px;cursor:zoom-out}
 #lightbox.open{display:flex}
-#lightbox img{max-width:96vw;max-height:88vh;border-radius:14px;border:1px solid var(--panel-line)}
+#lightbox img{max-width:95vw;max-height:88vh;border-radius:var(--r);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 110px rgba(0,0,0,.62)}
 
-/* footer */
-footer{
-  margin-top:100px;border-top:1px solid var(--panel-line);
-  background:linear-gradient(180deg,transparent,rgba(79,141,255,.05));
+/* ===================== DETAIL PANEL ===================== */
+.detail{position:fixed;top:0;right:0;bottom:0;left:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:rgba(2,4,9,.74);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.detail.open{opacity:1;visibility:visible}
+.detail-card{width:100%;max-width:920px;max-height:88vh;overflow:hidden;padding:0;transform:scale(.92) translateY(18px);transition:transform .5s var(--ease)}
+.detail.open .detail-card{transform:scale(1) translateY(0)}
+.detail-close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#dbe9ff;transition:background .25s,transform .4s var(--ease),filter .16s linear}
+.detail-close:hover{filter:brightness(1.3);background:rgba(255,255,255,.12);transform:rotate(90deg)}
+.detail-close svg{width:18px;height:18px}
+.detail-grid{display:grid;grid-template-columns:.86fr 1.14fr;max-height:88vh}
+.detail-more{padding:40px 34px 34px;overflow-y:auto;transform:translateX(44px);opacity:0;transition:transform .55s var(--ease) .08s,opacity .55s var(--ease) .08s}
+.detail-sum{padding:34px 30px;border-right:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));display:flex;flex-direction:column;justify-content:center;
+  transform:translateX(-44px);opacity:0;transition:transform .55s var(--ease) .08s,opacity .55s var(--ease) .08s}
+.detail.open .detail-more,.detail.open .detail-sum{transform:translateX(0);opacity:1}
+.detail-sum .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;background:var(--grad2);border:1px solid rgba(143,179,255,.28)}
+.detail-sum .ic svg{width:28px;height:28px;stroke:#a9c4ff}
+.detail-sum h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.detail-sum p{font-size:13.6px;color:var(--muted);line-height:1.95}
+.detail-more .kicker{font-size:12.6px;font-weight:900;color:var(--teal);letter-spacing:1px;margin-bottom:8px}
+.detail-more h2{font-size:clamp(21px,3vw,28px);font-weight:900;margin-bottom:16px;line-height:1.4}
+.detail-more ul{list-style:none;display:grid;gap:11px}
+.detail-more li{position:relative;padding-right:26px;font-size:13.8px;color:#cbd7ec;line-height:1.9}
+.detail-more li::before{content:"";position:absolute;right:2px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px rgba(98,230,255,.6)}
+.detail-more li b{color:#fff;font-weight:900}
+@media(max-width:720px){
+  .detail-grid{grid-template-columns:1fr;overflow-y:auto}
+  .detail-sum{order:2;border-right:none;border-top:1px solid rgba(255,255,255,.09)}
+  .detail-more{order:1;padding:52px 22px 24px}
+  .detail-sum{transform:translateY(28px)}
+  .detail-more{transform:translateY(-16px)}
+  .detail.open .detail-sum,.detail.open .detail-more{transform:translateY(0)}
 }
-.foot-in{
-  max-width:1120px;margin:0 auto;padding:46px 22px;text-align:center;
-}
-.foot-in h2{font-size:clamp(22px,3.5vw,32px);font-weight:900;margin-bottom:10px}
-.foot-in p{color:var(--muted);font-size:14px;max-width:560px;margin:0 auto 26px}
-.foot-sub{
-  margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.05);
-  font-size:12.5px;color:var(--muted);
-}
-.foot-sub a{color:#8fb3ff}
 
-/* reveal */
-html.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
-html.js [data-reveal].show{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html.js [data-reveal]{opacity:1;transform:none;transition:none}}
+/* ===================== COPY MENU (دابل‌کلیک) ===================== */
+.copy-menu{
+  position:fixed;z-index:130;transform:translate(-50%,-116%) scale(.8);transform-origin:bottom center;opacity:0;visibility:hidden;pointer-events:none;
+  padding:6px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(145deg,rgba(18,26,45,.96),rgba(10,16,30,.96));
+  box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18),0 0 22px rgba(98,230,255,.2);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:opacity .22s var(--ease),transform .28s var(--ease),visibility .22s}
+.copy-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-128%) scale(1)}
+.copy-menu button{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:900;color:#eaf3ff;background:transparent;transition:background .2s,filter .16s linear}
+.copy-menu button:hover{background:rgba(255,255,255,.09);filter:brightness(1.2)}
+.copy-menu button svg{width:15px;height:15px;stroke:#8fd3ff}
+.copy-menu::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:rgba(10,16,30,.96);border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.copy-toast{position:fixed;z-index:131;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+  padding:11px 20px;border-radius:14px;font-size:13px;font-weight:900;color:#04121b;background:var(--grad);box-shadow:0 14px 34px rgba(79,141,255,.4),0 0 24px rgba(98,230,255,.4);
+  transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* back to top */
+#toTop{position:fixed;right:18px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,.17);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.30),transparent 42%),linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 16px 40px rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  opacity:0;visibility:hidden;transform:translate3d(0,16px,0) scale(.86);filter:brightness(1);
+  transition:opacity .35s var(--ease),visibility .35s,transform .45s var(--ease),filter .16s linear,box-shadow .3s var(--ease)}
+#toTop.show{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1)}
+#toTop:hover{filter:brightness(1.25);transform:translate3d(0,-5px,0) scale(1.05);transition-delay:30ms;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 16px 40px rgba(0,0,0,.46),0 0 26px rgba(98,230,255,.4)}
+#toTop svg{width:21px;height:21px;stroke:#dbe9ff}
+
+footer{margin-top:96px;padding-top:1px;background:linear-gradient(180deg,rgba(79,141,255,.05) 0%,rgba(0,0,0,.4) 58%,#000 100%)}
+.foot-in{max-width:1120px;margin:0 auto;padding:46px 20px;text-align:center}
+.foot-in h2{font-size:clamp(21px,3.8vw,34px);font-weight:900;margin-bottom:10px}
+.foot-in p{color:var(--muted);font-size:13.8px;max-width:575px;margin:0 auto 24px}
+.foot-mark{width:62px;height:62px;margin:0 auto 18px;display:block;
+  filter:drop-shadow(0 10px 30px rgba(79,141,255,.45)) drop-shadow(0 0 26px rgba(98,230,255,.22))}
+.foot-sub{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);font-size:12.3px;color:var(--muted);display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.foot-sub a{color:#9fc0ff}
+.foot-sub .sep{opacity:.45}
+
+html.js [data-reveal]{opacity:0;transform:translate3d(0,20px,0) scale(.994);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+html.js [data-reveal].show{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@media(prefers-reduced-motion:reduce){html.js [data-reveal]{opacity:1;transform:none}}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:980px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .android{grid-template-columns:1fr;gap:24px}
+  .android .cta{justify-content:center!important}
+  .android .sec-head{text-align:center!important}
+  .android .sec-head p{margin-right:auto!important;margin-left:auto!important}
+  .reasons{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  #particles{opacity:calc(var(--pfade) * .7)}
+  .aura .glow{filter:blur(62px)}
+  .aura .g1{opacity:.30}.aura .g2{opacity:.18}.aura .g3{opacity:.12}.aura .g4{opacity:.08}
+  nav,.glass,.btn.ghost,#toTop,.mm-in{-webkit-backdrop-filter:blur(12px) saturate(150%)!important;backdrop-filter:blur(12px) saturate(150%)!important}
+  section{padding-top:74px}
+  .stats{margin-top:40px;grid-template-columns:repeat(2,1fr)}
+  footer{margin-top:76px}
+  #toTop{width:48px;height:48px;bottom:16px;right:14px}
+  #spot{display:none}
+}
+@media(hover:none),(pointer:coarse){
+  .lift:hover{transform:none}
+  .glass.lift::before{display:none}
+  .gal a:hover img{transform:none}
+  .btn::before{display:none}
+  .btn.hoverable:hover{--hy:0px;--sc:1}
+  .btn:active{--sc:.98}
+  body.spot #spot{opacity:0}
+}
+@media(max-width:600px){
+  .grid3{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr}
+  .hero{padding:106px 18px 64px}
+  h1{min-height:3.4em}
+  .cta{gap:10px;width:100%}
+  .btn{width:100%;padding-left:18px;padding-right:18px;min-height:50px;font-size:14.5px}
+  .badges{margin-top:22px;gap:7px}
+  .badge{font-size:11.8px;padding:6px 12px}
+  .stat{padding:17px 9px}
+  section{padding-left:16px;padding-right:16px}
+  .card{padding:22px 18px}
+  .step{padding:17px 16px;gap:13px}
+  .step .num{width:38px;height:38px;border-radius:13px;font-size:15px}
+  .reason{padding:19px}
+  .when{padding:19px 18px}
+  .foot-in{padding:40px 16px}
+}
+@media(max-width:380px){.logo{font-size:15.5px}.logo .brand-mark{width:33px;height:33px}}
 </style>
 </head>
 <body>
 
+<div class="aura" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="glow g4"></div></div>
+<div class="grid-l" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="spot" aria-hidden="true"></div>
+
+<!-- اسکرول‌بار سفارشی -->
+<div class="scrollbar" id="scrollbar" aria-hidden="true"><div class="track"></div><div class="scroll-thumb" id="scrollThumb"></div></div>
+
+<!-- ============================ NAV ============================ -->
 <nav>
   <div class="nav-in">
-    <div class="logo">
-      <span class="dot">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 9h3l1.6 2.6h2.8L15.5 9h2a3.5 3.5 0 0 1 3.5 3.5v1A3.5 3.5 0 0 1 17.5 17h-.7l-1.3-2h-7l-1.3 2h-.7A3.5 3.5 0 0 1 3 13.5v-1A3.5 3.5 0 0 1 6.5 9z" stroke="#04121b" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      </span>
+    <a class="logo" href="#top" aria-label="تکاف سنتر">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="37" height="37" aria-hidden="true" focusable="false"><defs><linearGradient id="tkGrad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f8dff"/><stop offset=".5" stop-color="#62e6ff"/><stop offset="1" stop-color="#25d3b2"/></linearGradient><linearGradient id="tkPad" x1="10" y1="12" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient><clipPath id="tkClip"><rect x="1.5" y="1.5" width="45" height="45" rx="13.5"/></clipPath></defs><rect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="url(#tkGrad)"/><ellipse cx="24" cy="5.5" rx="21" ry="10" fill="rgba(255,255,255,.30)" clip-path="url(#tkClip)"/><rect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/><path d="M16 13h16c6.6 0 12 5.4 12 12v3c0 5-4 9-9 9-3.2 0-5.4-1.5-7.4-3.6-.9-.9-1.7-1.4-3.6-1.4s-2.7.5-3.6 1.4C18.4 35.5 16.2 37 13 37c-5 0-9-4-9-9v-3c0-6.6 5.4-12 12-12z" fill="url(#tkPad)"/><g fill="url(#tkGrad)"><rect x="8.5" y="23.3" width="10" height="3.4" rx="1.7"/><rect x="11.8" y="20" width="3.4" height="10" rx="1.7"/><circle cx="34.5" cy="21.2" r="2.05"/><circle cx="38.3" cy="25" r="2.05"/><circle cx="34.5" cy="28.8" r="2.05"/><circle cx="30.7" cy="25" r="2.05"/><circle cx="21.6" cy="17.2" r="1.15"/><circle cx="26.4" cy="17.2" r="1.15"/></g></svg>
       تکاف سنتر
-    </div>
+    </a>
     <div class="nav-links">
       <a href="#features">ویژگی‌ها</a>
       <a href="#how">چطور کار می‌کند</a>
@@ -314,35 +558,40 @@ html.js [data-reveal].show{opacity:1;transform:none}
       <a href="#gallery">تصاویر</a>
       <a href="#run">اجرا</a>
     </div>
-    <a class="gh-btn" id="ghRepo" href="#">
+    <a class="gh-btn" data-link="repo" href="https://github.com/Imtaha2zoo/Tekaf_center" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       گیت‌هاب
     </a>
+    <button class="burger" id="burger" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="bl b1"></span><span class="bl b2"></span><span class="bl b3"></span>
+    </button>
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
-<header class="hero">
-  <canvas id="particles"></canvas>
-  <div class="glow g1"></div>
-  <div class="glow g2"></div>
+<!-- ======================= MOBILE MENU ======================= -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-in glass">
+    <a href="#features">ویژگی‌ها<span class="ar">‹</span></a>
+    <a href="#how">چطور کار می‌کند<span class="ar">‹</span></a>
+    <a href="#why">چرا FastAPI نه؟<span class="ar">‹</span></a>
+    <a href="#android">اندروید<span class="ar">‹</span></a>
+    <a href="#gallery">تصاویر<span class="ar">‹</span></a>
+    <a href="#run">اجرا<span class="ar">‹</span></a>
+    <a href="https://github.com/Imtaha2zoo/Tekaf_center" data-link="repo" target="_blank" rel="noopener">مخزن گیت‌هاب<span class="ar">‹</span></a>
+    <a href="https://github.com/Imtaha2zoo/Tekaf_center#readme" data-link="readme" target="_blank" rel="noopener">خواندن README<span class="ar">‹</span></a>
+    <a class="mm-cta" data-link="apk" href="https://github.com/Imtaha2zoo/Tekaf_center/releases/latest" rel="noopener">دریافت APK اندروید</a>
+  </div>
+</div>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
   <div class="hero-in">
     <span class="eyebrow"><i></i>سیستم مدیریت گیم‌سنتر — نسخه ۱٫۱</span>
-    <h1>تکاف سنتر</h1>
-    <p class="lead">
-      کل گیم‌سنتر در <b>یک فایل پایتون</b>: از بوت‌اسکرین با ذرات سفید به سبک PS5 تا
-      هزینه‌های <b>ثانیه‌به‌ثانیه</b>، دسته‌های هم‌زمان، فروشگاه خوراکی، حساب دفتری مشتری‌ها
-      و گزارش‌های مالی لحظه‌ای — همه با رابط فارسی و راست‌به‌چپ.
-    </p>
+    <h1><span class="typeline"><span class="brandline"><span id="typed">تکاف سنتر</span><span class="shine" id="shine" aria-hidden="true">تکاف سنتر</span></span><i class="caret" id="caret"></i></span></h1>
+    <p class="lead">کل گیم‌سنتر در <b>یک فایل پایتون</b>: از بوت‌اسکرین با ذرات سفید به سبک PS5 تا هزینه‌های <b>ثانیه‌به‌ثانیه</b>، دسته‌های هم‌زمان، فروشگاه خوراکی، حساب دفتری مشتری‌ها و گزارش‌های مالی لحظه‌ای — همه با رابط فارسی و راست‌به‌چپ.</p>
     <div class="cta">
-      <a class="btn primary" href="#run">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" stroke-linejoin="round"/></svg>
-        شروع سریع
-      </a>
-      <a class="btn ghost" id="ghRelease" href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        دریافت APK اندروید
-      </a>
+      <a class="btn primary hoverable" href="#run"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" stroke-linejoin="round"/></svg>شروع سریع</a>
+      <a class="btn ghost hoverable" data-link="apk" href="https://github.com/Imtaha2zoo/Tekaf_center/releases/latest" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>دریافت APK اندروید</a>
     </div>
     <div class="badges">
       <span class="badge">پایتون <em>3.8+</em></span>
@@ -356,69 +605,97 @@ html.js [data-reveal].show{opacity:1;transform:none}
 </header>
 
 <div class="stats">
-  <div class="stat" data-reveal><b>۱</b><span>فایل — همه‌چیز داخل آن</span></div>
-  <div class="stat" data-reveal><b>۴۴</b><span>اندپوینت JSON</span></div>
-  <div class="stat" data-reveal><b>۱۲</b><span>جدول SQLite</span></div>
-  <div class="stat" data-reveal><b>۸</b><span>دسته با تایمر مستقل</span></div>
+  <div class="stat glass lift" data-reveal><b data-decode="۱"></b><span>فایل — همه‌چیز داخل آن</span></div>
+  <div class="stat glass lift" data-reveal><b data-decode="۴۴"></b><span>اندپوینت JSON</span></div>
+  <div class="stat glass lift" data-reveal><b data-decode="۱۲"></b><span>جدول SQLite</span></div>
+  <div class="stat glass lift" data-reveal><b data-decode="۸"></b><span>دسته با تایمر مستقل</span></div>
 </div>
 
-<!-- ================= FEATURES ================= -->
+<!-- ========================== FEATURES ========================== -->
 <section id="features">
   <div class="sec-head" data-reveal>
     <div class="kicker">ویژگی‌ها</div>
     <h2>هر چیزی که یک گیم‌سنتر واقعاً لازم دارد</h2>
-    <p>نه یک جدول ساعت‌کار ساده؛ منطق کف گیم‌سنتر — از تایمر هر دسته تا مانده دفتری مشتری — داخل برنامه طراحی شده است.</p>
+    <p>روی هر کارت بزن تا جزئیات کامل آن قابلیت باز شود. منطق کف گیم‌سنتر — از تایمر هر دسته تا مانده دفتری مشتری — داخل برنامه طراحی شده است.</p>
   </div>
   <div class="grid3">
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>کارت‌های زنده برای <b>کنسول‌های آزاد، در حال بازی و متوقف</b> با رنگ وضعیت.</li><li><b>درآمد امروز</b> و <b>مجموع درآمد</b> به‌صورت لحظه‌ای و بدون رفرش دستی.</li><li>شمار <b>جلسات فعال</b> و دسته‌های مشغول در یک نگاه.</li><li>به‌روزرسانی خودکار هر <b>۵ ثانیه</b> تا همه صندوقدارها یک دید داشته باشند.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
       <h3>داشبورد لحظه‌ای</h3>
       <p>وضعیت کنسول‌ها، جلسات فعال، درآمد امروز و مجموع درآمد با کارت‌های آماری زنده.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>شروع، <b>توقف و ادامه</b> و تمدید جلسه تا سقف <b>۲۴ ساعت</b>.</li><li>تا <b>۸ دسته هم‌زمان</b>، هرکدام با تایمر و هزینهٔ مستقل خودش.</li><li><b>هشدار پایان زمان</b> با امکان تمدید ۱۰ یا ۳۰ دقیقه‌ای.</li><li>محاسبهٔ هزینه <b>ثانیه‌به‌ثانیه</b> روی نرخ هر کنسول.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6" stroke-linecap="round"/></svg></div>
       <h3>جلسات و تایمرها</h3>
       <p>شروع، توقف، ادامه و تمدید تا ۲۴ ساعت؛ تا ۸ دسته با تایمر مستقل و هشدار پایان زمان.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>افزودن خوراکی به جلسهٔ فعال با <b>قیمت لحظه‌ای منو</b>.</li><li><b>کسر خودکار از انبار</b> هنگام فروش و بازگشت موجودی هنگام حذف آیتم.</li><li>جمع‌شدن هزینهٔ خوراکی در <b>صورتحساب نهایی</b> همان جلسه.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12L6 6zM6 6L5 3H2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></div>
       <h3>فروشگاه جلسه</h3>
       <p>خوراکی‌ها با کسر خودکار از انبار و محاسبه در صورتحساب نهایی جلسه.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>منوی فروشگاه با <b>قیمت و تصویر</b> برای هر کالا.</li><li>موجودی <b>عددی یا نامحدود</b> به دلخواه.</li><li><b>تنظیم سریع موجودی</b> و افزودن/حذف کالا بدون قطع کار.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z"/><path d="M3 7l2-3h14l2 3M9 11h6" stroke-linecap="round"/></svg></div>
       <h3>خوراکی‌ها و انبار</h3>
       <p>منوی فروشگاه با قیمت و تصویر، موجودی عددی یا نامحدود و تنظیم سریع موجودی.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>تعریف <b>مشتری اعتباری</b> و ثبت بدهی از جلسات و فروشگاه.</li><li>تسویه به‌صورت <b>نقدی، کارت‌به‌کارت یا POS</b>.</li><li><b>تعدیل دستی</b> مانده با ثبت یادداشت برای شفافیت.</li><li>مشاهدهٔ <b>مانده نهایی</b> هر مشتری در هر لحظه.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M7 7h10M7 11h4M7 15h4M14 11l3 4-3 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h3>حساب دفتری</h3>
       <p>مشتری‌های اعتباری با بدهی از جلسات و فروشگاه؛ تسویه نقدی/کارت/POS و تعدیل با یادداشت.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>درآمد <b>امروز / هفته / ماه / کل</b> در یک نما.</li><li>تفکیک درآمد <b>PS4 و PS5</b>.</li><li>تفکیک بر اساس <b>روش پرداخت</b> (نقد، کارت، POS، دفتری).</li><li>گزارش <b>مطالبات وصول‌نشده</b> برای پیگیری بدهکاران.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round"/></svg></div>
       <h3>گزارش‌های مالی</h3>
       <p>درآمد امروز/هفته/ماه/کل، تفکیک PS4 و PS5، تفکیک روش پرداخت و مطالبات وصول‌نشده.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>دو نقش مجزا: <b>مدیر</b> و <b>صندوقدار</b> با دسترسی متفاوت.</li><li>رمزهای عبور <b>هش‌شده با werkzeug</b> — بدون ذخیرهٔ رمز خام.</li><li><b>محدودیت تلاش ورود</b> برای جلوگیری از حدس رمز.</li><li>بازیابی حساب با <b>کلید محرمانه</b> در صورت فراموشی رمز.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h3>حساب‌ها و امنیت</h3>
       <p>نقش مدیر و صندوقدار، رمزهای هش‌شده، محدودیت تلاش ورود و ریکاوری با کلید محرمانه.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>بوت‌اسکرین با <b>ذرات سفید و موج‌های نور</b> به سبک PS5.</li><li>صفحهٔ <b>انتخاب حساب</b> با افکت شیشه‌ای.</li><li><b>مودال‌های گلس‌مورفیک</b> و انیمیشن‌های نرم فنری.</li><li>انیمیشن <b>جشن پایان جلسه</b> با نمایش مبلغ نهایی.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 8a5 5 0 0 1 10 0v8a5 5 0 0 1-10 0V8z"/><path d="M7 12h10" stroke-linecap="round"/></svg></div>
       <h3>تجربه PS5</h3>
       <p>بوت‌اسکرین با ذرات سفید و موج‌های نور، انتخاب حساب، مودال‌های شیشه‌ای و انیمیشن‌های نرم.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-    <div class="card" data-reveal>
+
+    <div class="card glass lift" data-reveal data-expand
+      data-more="<ul><li>همان برنامه <b>بدون نصب پایتون</b> روی گوشی اجرا می‌شود.</li><li>اجرای <b>کاملاً آفلاین</b> — داده‌ها داخل خود اپ می‌ماند.</li><li>اتصال <b>اختیاری به کامپیوتر</b> با وارد کردن IP در شبکهٔ محلی.</li><li>فونت وزیرمتن <b>جاسازی‌شده</b> و حالت <b>تمام‌صفحه واقعی</b>.</li></ul>">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2" stroke-linecap="round"/></svg></div>
       <h3>نسخه اندروید آفلاین</h3>
       <p>همان برنامه بدون پایتون روی گوشی؛ اتصال اختیاری به کامپیوتر با IP در شبکه محلی.</p>
+      <span class="more-hint">جزئیات بیشتر<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
+
   </div>
 </section>
 
-<!-- ================= HOW ================= -->
+<!-- ============================ HOW ============================ -->
 <section id="how">
   <div class="sec-head" data-reveal>
     <div class="kicker">چطور کار می‌کند</div>
@@ -426,20 +703,38 @@ html.js [data-reveal].show{opacity:1;transform:none}
     <p>رابط کاربری فقط با یک قرارداد JSON یکسان با سرور حرف می‌زند؛ همین قرارداد اجازه داده نسخه اندروید آفلاین، سرور را بازسازی کند.</p>
   </div>
   <div class="steps">
-    <div class="step" data-reveal><div class="num">۱</div><div><h3>شروع جلسه</h3><p>کنسول آزاد را برمی‌داری، تعداد دسته‌ها (۱ تا ۸) و در صورت نیاز نرخ یا مدت را تعیین می‌کنی؛ برای هر دسته یک تایمر مستقل ثبت می‌شود.</p></div></div>
-    <div class="step" data-reveal><div class="num">۲</div><div><h3>حین کار</h3><p>تایمرها و هزینه‌ها هر ثانیه در خود صفحه تیک می‌خورند و هر ۵ ثانیه داده‌ها از سرور تازه‌سازی می‌شوند تا همه صندوقدارها یک دید یکسان داشته باشند.</p></div></div>
-    <div class="step" data-reveal><div class="num">۳</div><div><h3>خوراکی</h3><p>هر آیتم با قیمت لحظه‌ای منو به جلسه اضافه و از انبار کم می‌شود؛ حذف آیتم، موجودی را برمی‌گرداند.</p></div></div>
-    <div class="step" data-reveal><div class="num">۴</div><div><h3>توقف و تمدید</h3><p>جلسه قابل توقف و ادامه است؛ با هشدار پایان زمان می‌توانی ۱۰ یا ۳۰ دقیقه تمدید کنی یا بدون محدودیت ادامه بدهی.</p></div></div>
-    <div class="step" data-reveal><div class="num">۵</div><div><h3>پایان و پرداخت</h3><p>نقدی، کارت‌به‌کارت، POS یا حساب دفتری؛ صورتحساب به تاریخچه می‌رود، کنسول آزاد می‌شود و انیمیشن جشن پایان با مبلغ نهایی اجرا می‌شود.</p></div></div>
-    <div class="step" data-reveal><div class="num">۶</div><div><h3>دفتر مشتری</h3><p>بدهی مشتری از جمع جلسات و فروش‌های دفتری منهای تسویه‌ها به‌علاوه تعدیل‌ها حساب و در بخش «حساب دفتری» مدیریت می‌شود.</p></div></div>
+    <div class="step glass lift" data-reveal data-expand
+      data-title="شروع جلسه"
+      data-more="<ul><li>انتخاب یک <b>کنسول آزاد</b> از داشبورد.</li><li>تعیین تعداد دسته (<b>۱ تا ۸</b>) و در صورت نیاز نرخ یا مدت.</li><li>ثبت یک <b>تایمر مستقل</b> برای هر دسته با شروع هم‌زمان.</li></ul>">
+      <div class="num">۱</div><div><h3>شروع جلسه</h3><p>کنسول آزاد را برمی‌داری، تعداد دسته‌ها (۱ تا ۸) و در صورت نیاز نرخ یا مدت را تعیین می‌کنی؛ برای هر دسته یک تایمر مستقل ثبت می‌شود.</p></div></div>
+    <div class="step glass lift" data-reveal data-expand
+      data-title="حین کار"
+      data-more="<ul><li>تیک‌خوردن <b>ثانیه‌به‌ثانیه</b> تایمر و هزینه در خود صفحه.</li><li>تازه‌سازی داده از سرور هر <b>۵ ثانیه</b>.</li><li>دید <b>یکسان</b> برای همهٔ صندوقدارها روی چند دستگاه.</li></ul>">
+      <div class="num">۲</div><div><h3>حین کار</h3><p>تایمرها و هزینه‌ها هر ثانیه در خود صفحه تیک می‌خورند و هر ۵ ثانیه داده‌ها از سرور تازه‌سازی می‌شوند تا همه صندوقدارها یک دید یکسان داشته باشند.</p></div></div>
+    <div class="step glass lift" data-reveal data-expand
+      data-title="خوراکی"
+      data-more="<ul><li>افزودن آیتم با <b>قیمت لحظه‌ای منو</b> به جلسه.</li><li><b>کسر از انبار</b> هنگام فروش.</li><li><b>بازگشت موجودی</b> هنگام حذف آیتم اشتباه.</li></ul>">
+      <div class="num">۳</div><div><h3>خوراکی</h3><p>هر آیتم با قیمت لحظه‌ای منو به جلسه اضافه و از انبار کم می‌شود؛ حذف آیتم، موجودی را برمی‌گرداند.</p></div></div>
+    <div class="step glass lift" data-reveal data-expand
+      data-title="توقف و تمدید"
+      data-more="<ul><li><b>توقف و ادامهٔ</b> جلسه در هر لحظه.</li><li><b>هشدار پایان زمان</b> پیش از اتمام مدت.</li><li>تمدید <b>۱۰ یا ۳۰ دقیقه</b> یا ادامهٔ بدون محدودیت.</li></ul>">
+      <div class="num">۴</div><div><h3>توقف و تمدید</h3><p>جلسه قابل توقف و ادامه است؛ با هشدار پایان زمان می‌توانی ۱۰ یا ۳۰ دقیقه تمدید کنی یا بدون محدودیت ادامه بدهی.</p></div></div>
+    <div class="step glass lift" data-reveal data-expand
+      data-title="پایان و پرداخت"
+      data-more="<ul><li>پرداخت <b>نقدی، کارت‌به‌کارت، POS یا دفتری</b>.</li><li>رفتن صورتحساب به <b>تاریخچه</b> و آزادشدن کنسول.</li><li>اجرای <b>انیمیشن جشن پایان</b> با مبلغ نهایی.</li></ul>">
+      <div class="num">۵</div><div><h3>پایان و پرداخت</h3><p>نقدی، کارت‌به‌کارت، POS یا حساب دفتری؛ صورتحساب به تاریخچه می‌رود، کنسول آزاد می‌شود و انیمیشن جشن پایان با مبلغ نهایی اجرا می‌شود.</p></div></div>
+    <div class="step glass lift" data-reveal data-expand
+      data-title="دفتر مشتری"
+      data-more="<ul><li>محاسبهٔ بدهی = <b>جلسات + فروش دفتری − تسویه‌ها + تعدیل‌ها</b>.</li><li>مدیریت کامل در بخش <b>حساب دفتری</b>.</li><li>سابقهٔ شفاف هر تراکنش برای هر مشتری.</li></ul>">
+      <div class="num">۶</div><div><h3>دفتر مشتری</h3><p>بدهی مشتری از جمع جلسات و فروش‌های دفتری منهای تسویه‌ها به‌علاوه تعدیل‌ها حساب و در بخش «حساب دفتری» مدیریت می‌شود.</p></div></div>
   </div>
-  <figure class="arch-img" data-reveal>
-    <img src="architecture.png" alt="معماری تکاف سنتر" loading="lazy">
+  <figure class="arch-img glass lift" data-reveal>
+    <img src="architecture.png" alt="معماری تکاف سنتر" loading="lazy" decoding="async">
     <figcaption>معماری برنامه: یک فایل پایتون — بک‌اند Flask، دیتابیس SQLite و رابط کاربری جاسازی‌شده؛ نسخه اندروید همان قرارداد API را روی LocalServer داخلی بازسازی می‌کند.</figcaption>
   </figure>
 </section>
 
-<!-- ================= WHY NOT FASTAPI ================= -->
+<!-- ============================ WHY ============================ -->
 <section id="why">
   <div class="sec-head" data-reveal>
     <div class="kicker">تصمیم فنی</div>
@@ -447,29 +742,39 @@ html.js [data-reveal].show{opacity:1;transform:none}
     <p>سلیقه نبود؛ بر پایه واقعیت‌های همین پروژه. این پنج دلیل، ماندن روی Flask را منطقی کرد.</p>
   </div>
   <div class="reasons">
-    <div class="reason" data-reveal>
+    <div class="reason glass lift" data-reveal data-expand
+      data-title="بار کاری همگام و سبک است"
+      data-more="<ul><li>هر درخواست = یک <b>SELECT</b>، یک <b>INSERT</b> و یک پاسخ JSON روی شبکهٔ محلی.</li><li>مدل <b>async</b> اینجا یا بی‌استفاده می‌ماند یا باید هر کوئری را به <b>threadpool</b> بفرستی.</li><li>نتیجه: همان مدل همگام Flask، اما با یک لایهٔ اضافهٔ بی‌فایده.</li></ul>">
       <h3><i>۱</i>بار کاری همگام و سبک است</h3>
       <p>درخواست‌ها کوتاه و همگام‌اند: یک SELECT، یک INSERT و یک پاسخ JSON روی شبکه محلی. مدل asyncِ FastAPI برای این بار کاری یا بی‌استفاده می‌ماند یا مجبورم می‌کند هر کوئری را به threadpool بفرستم — همان مدل همگام Flask با لایه اضافه.</p>
     </div>
-    <div class="reason" data-reveal>
+    <div class="reason glass lift" data-reveal data-expand
+      data-title="سادگی اجرا بخشی از محصول است"
+      data-more="<ul><li>مخاطب <b>اپراتور گیم‌سنتر</b> است، نه تیم DevOps.</li><li>مسیر اجرا فقط <b>pip install flask</b> و اجرای فایل است.</li><li>FastAPI به <b>uvicorn</b> و باینری <b>pydantic-core</b> نیاز داشت و بسته‌سازی EXE را سنگین‌تر می‌کرد.</li></ul>">
       <h3><i>۲</i>سادگی اجرا بخشی از محصول است</h3>
       <p>مخاطب اپراتور گیم‌سنتر است، نه تیم DevOps. مسیر اجرا فقط <b>pip install flask</b> و اجرای فایل است؛ در حالت FastAPI به uvicorn و پکیج‌های باینری pydantic-core هم نیاز بود و بسته‌سازی EXE سنگین‌تر می‌شد.</p>
     </div>
-    <div class="reason" data-reveal>
+    <div class="reason glass lift" data-reveal data-expand
+      data-title="نشست و امنیت آماده بود"
+      data-more="<ul><li>کوکی امضاشدهٔ <b>HttpOnly</b> و هش رمز <b>werkzeug</b> آماده در Flask.</li><li>در FastAPI باید با <b>itsdangerous</b> و میدل‌ور دستی بازسازی می‌شد.</li><li>برای <b>۴۴ اندپوینت</b> این پروژه، سود محسوسی نداشت.</li></ul>">
       <h3><i>۳</i>نشست و امنیت آماده بود</h3>
       <p>کوکی امضاشده HttpOnly و هش رمز werkzeug از جعبه بیرون آمده‌اند؛ در FastAPI باید با itsdangerous و میدل‌ور دستی بازسازی‌شان می‌کردم — کد بیشتر، تست بیشتر، بدون بهبود محسوس برای ۴۴ اندپوینتِ این پروژه.</p>
     </div>
-    <div class="reason" data-reveal>
+    <div class="reason glass lift" data-reveal data-expand
+      data-title="صرفه اقتصادی Pydantic نداشت"
+      data-more="<ul><li>بدنهٔ درخواست‌ها کوچک‌اند: <b>۲ تا ۴ فیلد</b>.</li><li>اعتبارسنجی دستی چندخطی همین حالا <b>پیام فارسی دقیق</b> می‌دهد.</li><li>Pydantic یعنی <b>ده‌ها مدل</b> و فارسی‌کردن دوبارهٔ پیام‌های خودکار.</li></ul>">
       <h3><i>۴</i>صرفه اقتصادی Pydantic نداشت</h3>
       <p>بدنه درخواست‌ها کوچک‌اند: دو تا چهار فیلد. اعتبارسنجی دستی چند خطی همین حالا پیام فارسی دقیق و یکدست می‌دهد؛ برای پوشش همین ورودی‌ها باید ده‌ها مدل تعریف می‌کردم و پیام‌های خودکارش را دوباره فارسی می‌کردم.</p>
     </div>
-    <div class="reason" data-reveal style="grid-column:1/-1;border-inline-start-color:var(--teal)">
+    <div class="reason glass lift" data-reveal data-expand style="grid-column:1/-1;border-right-color:var(--teal)"
+      data-title="تک‌فایل بودن، هویت پروژه است"
+      data-more="<ul><li>FastAPI به ساختار پکیج (<b>router/schema/service</b>) سوق می‌دهد.</li><li>ارزش این پروژه «<b>همه‌چیز در یک فایل خوانا</b>» است.</li><li>کپی = کپی یک فایل، جابه‌جایی = یک فایل، خواندن کل پروژه = باز کردن یک فایل.</li></ul>">
       <h3><i style="background:rgba(37,211,178,.15);color:var(--teal)">۵</i>تک‌فایل بودن، هویت پروژه است</h3>
       <p>FastAPI پروژه‌ها را به ساختار پکیج (router، schema، service) سوق می‌دهد که برای تیم و تست خودکار درست است — اما ارزش این پروژه «همه‌چیز در یک فایل خوانا» بود: کپی‌کردن یعنی کپی یک فایل، جابه‌جایی یعنی جابه‌جایی یک فایل، و خواندن کل پروژه یعنی باز کردن یک فایل.</p>
     </div>
   </div>
 
-  <div class="tbl-wrap" data-reveal>
+  <div class="tbl-wrap glass" data-reveal>
     <table>
       <thead><tr><th>معیار</th><th>Flask (انتخاب فعلی)</th><th>FastAPI + Pydantic</th></tr></thead>
       <tbody>
@@ -494,51 +799,54 @@ html.js [data-reveal].show{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ================= ANDROID ================= -->
+<!-- ========================== ANDROID ========================== -->
 <section id="android">
   <div class="android">
     <div data-reveal>
       <div class="sec-head" style="text-align:right;margin:0 0 4px;max-width:none">
         <div class="kicker">نسخه اندروید</div>
         <h2>همان برنامه، بدون پایتون، کاملاً آفلاین</h2>
-        <p style="margin-inline:0">کل برنامه و دیتابیس داخل خود گوشی؛ و اگر خواستی داده‌ها روی سیستم اصلی بمانند، با وارد کردن IP کامپیوتر همان رابط به سرور Flask وصل می‌شود.</p>
+        <p style="margin-right:0;margin-left:0">کل برنامه و دیتابیس داخل خود گوشی؛ و اگر خواستی داده‌ها روی سیستم اصلی بمانند، با وارد کردن IP کامپیوتر همان رابط به سرور Flask وصل می‌شود.</p>
       </div>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اجرای کاملاً آفلاین — داده‌ها در حافظه اپ باقی می‌ماند</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اتصال اختیاری به PC با IP از منوی جمع‌شونده</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تمام‌صفحه واقعی (immersive sticky) سازگار با ناچ نمایشگر</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>فونت وزیرمتن جاسازی‌شده به‌صورت base64 — بدون نیاز به اینترنت</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>فونت وزیرمتن جاسازی‌شده — بدون نیاز به اینترنت</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>انیمیشن‌های فنری نرم و هپتیک ظریف دکمه‌ها</span></li>
       </ul>
-      <div class="cta" style="justify-content:flex-start">
-        <a class="btn primary" id="ghRelease2" href="#">دریافت Tekaf-Center.apk</a>
-        <a class="btn ghost" id="ghRepo2" href="#">مستندات کامل در README</a>
+      <div class="cta" style="justify-content:flex-start;margin-top:22px">
+        <a class="btn primary hoverable" data-link="apk" href="https://github.com/Imtaha2zoo/Tekaf_center/releases/latest" rel="noopener">دریافت Tekaf-Center.apk</a>
+        <a class="btn ghost hoverable" data-link="readme" href="https://github.com/Imtaha2zoo/Tekaf_center#readme" target="_blank" rel="noopener">مستندات کامل در README</a>
       </div>
     </div>
-    <div class="phone-mock" data-reveal>
-      <div class="scr"><img src="screenshots/boot.jpg" alt="بوت‌اسکرین اندروید" loading="lazy"></div>
+    <div class="phone-mock glass lift" data-reveal>
+      <div class="scr"><img src="screenshots/boot.jpg" alt="بوت‌اسکرین اندروید" loading="eager" decoding="async" fetchpriority="high"></div>
       <div class="cap">بوت‌اسکرین به سبک PS5 روی اندروید</div>
     </div>
   </div>
 </section>
 
-<!-- ================= GALLERY ================= -->
+<!-- ========================== GALLERY ========================== -->
 <section id="gallery">
   <div class="sec-head" data-reveal>
     <div class="kicker">نمایی از برنامه</div>
     <h2>داخل تکاف سنتر</h2>
   </div>
   <div class="gal">
-    <a href="screenshots/dashboard.jpg" data-lightbox data-reveal><img src="screenshots/dashboard.jpg" alt="داشبورد" loading="lazy"><span>داشبورد اصلی</span></a>
-    <a href="screenshots/sessions.jpg" data-lightbox data-reveal><img src="screenshots/sessions.jpg" alt="جلسات" loading="lazy"><span>جلسات فعال با تایمر زنده</span></a>
-    <a href="screenshots/reports.jpg" data-lightbox data-reveal><img src="screenshots/reports.jpg" alt="گزارش‌ها" loading="lazy"><span>گزارش‌های مالی</span></a>
-    <a href="screenshots/shop.jpg" data-lightbox data-reveal><img src="screenshots/shop.jpg" alt="فروشگاه" loading="lazy"><span>فروشگاه</span></a>
-    <a href="screenshots/ledger.jpg" data-lightbox data-reveal><img src="screenshots/ledger.jpg" alt="حساب دفتری" loading="lazy"><span>حساب دفتری مشتری‌ها</span></a>
-    <a href="screenshots/accounts.jpg" data-lightbox data-reveal><img src="screenshots/accounts.jpg" alt="انتخاب حساب" loading="lazy"><span>انتخاب حساب به سبک PS5</span></a>
+    <a class="lift" href="screenshots/dashboard.jpg" data-lightbox data-reveal><img src="screenshots/dashboard.jpg" alt="داشبورد"     loading="lazy" decoding="async"><span>داشبورد اصلی</span></a>
+    <a class="lift" href="screenshots/sessions.jpg"  data-lightbox data-reveal><img src="screenshots/sessions.jpg"  alt="جلسات"       loading="lazy" decoding="async"><span>جلسات فعال با تایمر زنده</span></a>
+    <a class="lift" href="screenshots/reports.jpg"   data-lightbox data-reveal><img src="screenshots/reports.jpg"   alt="گزارش‌ها"    loading="lazy" decoding="async"><span>گزارش‌های مالی</span></a>
+    <a class="lift" href="screenshots/shop.jpg"      data-lightbox data-reveal><img src="screenshots/shop.jpg"      alt="فروشگاه"     loading="lazy" decoding="async"><span>فروشگاه</span></a>
+    <a class="lift" href="screenshots/ledger.jpg"    data-lightbox data-reveal><img src="screenshots/ledger.jpg"    alt="حساب دفتری"  loading="lazy" decoding="async"><span>حساب دفتری مشتری‌ها</span></a>
+    <a class="lift" href="screenshots/accounts.jpg"  data-lightbox data-reveal><img src="screenshots/accounts.jpg"  alt="انتخاب حساب" loading="lazy" decoding="async"><span>انتخاب حساب</span></a>
+    <a class="lift" href="screenshots/login.jpg"     data-lightbox data-reveal><img src="screenshots/login.jpg"     alt="ورود"        loading="lazy" decoding="async"><span>ورود امن</span></a>
+    <a class="lift" href="screenshots/inventory.jpg" data-lightbox data-reveal><img src="screenshots/inventory.jpg" alt="انبار"       loading="lazy" decoding="async"><span>مدیریت انبار</span></a>
+    <a class="lift" href="screenshots/history.jpg"   data-lightbox data-reveal><img src="screenshots/history.jpg"   alt="تاریخچه"     loading="lazy" decoding="async"><span>تاریخچه جلسات</span></a>
   </div>
 </section>
 
-<!-- ================= RUN ================= -->
+<!-- ============================ RUN ============================ -->
 <section id="run">
   <div class="sec-head" data-reveal>
     <div class="kicker">اجرا</div>
@@ -548,147 +856,505 @@ html.js [data-reveal].show{opacity:1;transform:none}
   <div class="term" data-reveal>
     <div class="bar"><i></i><i></i><i></i><span>cmd / terminal</span></div>
     <pre id="runCode"><span class="c"># ۱) نصب تنها وابستگی</span>
-<span class="p">pip</span> install flask
+<span class="p">pip install flask</span>
 
 <span class="c"># ۲) اجرای برنامه (پورت 5000)</span>
-<span class="p">python</span> Tekaf_center_V2.py</pre>
+<span class="p">python Tekaf_center_V2.py</span></pre>
   </div>
-  <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:18px" data-reveal>
-    سرور روی <b style="color:#cdd6e8">0.0.0.0</b> گوش می‌دهد؛ هر دستگاهی در همان وای‌فای با آدرس <b style="color:#cdd6e8">http://SERVER-IP:5000</b> وارد داشبورد می‌شود — همین مسیر در اپ اندروید با گزینه «اتصال به کامپیوتر» استفاده می‌شود.
+  <p style="max-width:680px;margin:20px auto 0;text-align:center;color:var(--muted);font-size:13.2px" data-reveal>
+    سرور روی <span style="direction:ltr;display:inline-block">0.0.0.0</span> گوش می‌دهد؛
+    هر دستگاهی در همان وای‌فای با آدرس
+    <span style="direction:ltr;display:inline-block">http://SERVER-IP:5000</span>
+    وارد داشبورد می‌شود.
   </p>
 </section>
 
-<!-- ================= FOOTER ================= -->
+<!-- ============================ FOOTER ============================ -->
 <footer>
   <div class="foot-in">
-    <h2 data-reveal>آماده‌ای گیم‌سنترت را حرفه‌ای مدیریت کنی؟</h2>
-    <p data-reveal>همین حالا شروع کن: دو دستور برای کامپیوتر، یا نصب APK برای گوشی.</p>
-    <div class="cta" data-reveal>
-      <a class="btn primary" id="ghRepo3" href="#">مشاهده در گیت‌هاب</a>
-      <a class="btn ghost" id="ghRelease3" href="#">دانلود APK اندروید</a>
+    <svg class="foot-mark" viewBox="0 0 48 48" width="62" height="62" aria-hidden="true" focusable="false"><defs><linearGradient id="tkGradF" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f8dff"/><stop offset=".5" stop-color="#62e6ff"/><stop offset="1" stop-color="#25d3b2"/></linearGradient><linearGradient id="tkPadF" x1="10" y1="12" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient><clipPath id="tkClipF"><rect x="1.5" y="1.5" width="45" height="45" rx="13.5"/></clipPath></defs><rect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="url(#tkGradF)"/><ellipse cx="24" cy="5.5" rx="21" ry="10" fill="rgba(255,255,255,.30)" clip-path="url(#tkClipF)"/><rect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/><path d="M16 13h16c6.6 0 12 5.4 12 12v3c0 5-4 9-9 9-3.2 0-5.4-1.5-7.4-3.6-.9-.9-1.7-1.4-3.6-1.4s-2.7.5-3.6 1.4C18.4 35.5 16.2 37 13 37c-5 0-9-4-9-9v-3c0-6.6 5.4-12 12-12z" fill="url(#tkPadF)"/><g fill="url(#tkGradF)"><rect x="8.5" y="23.3" width="10" height="3.4" rx="1.7"/><rect x="11.8" y="20" width="3.4" height="10" rx="1.7"/><circle cx="34.5" cy="21.2" r="2.05"/><circle cx="38.3" cy="25" r="2.05"/><circle cx="34.5" cy="28.8" r="2.05"/><circle cx="30.7" cy="25" r="2.05"/><circle cx="21.6" cy="17.2" r="1.15"/><circle cx="26.4" cy="17.2" r="1.15"/></g></svg>
+    <h2>تکاف سنتر را اجرا کن و گیم‌سنتر را دقیق‌تر ببین</h2>
+    <p>نسخه تک‌فایل پایتون برای ویندوز و نسخه APK برای اندروید آماده است؛ بدون پنل پیچیده، بدون سرور خارجی، با دیتابیس محلی.</p>
+    <div class="cta">
+      <a class="btn primary hoverable drift" data-link="apk"    href="https://github.com/Imtaha2zoo/Tekaf_center/releases/latest" rel="noopener">دانلود مستقیم APK</a>
+      <a class="btn ghost hoverable drift"   data-link="repo"   href="https://github.com/Imtaha2zoo/Tekaf_center" target="_blank" rel="noopener">مشاهده مخزن</a>
+      <a class="btn ghost hoverable drift"   data-link="readme" href="https://github.com/Imtaha2zoo/Tekaf_center#readme" target="_blank" rel="noopener">خواندن README</a>
     </div>
     <div class="foot-sub">
-      تکاف سنتر — ساخته‌شده با پایتون، Flask و علاقه به گیم‌سنترهای ایرانی
-      <br><a id="ghRepo4" href="#">مخزن گیت‌هاب</a> · <a id="ghRepo5" href="#">README کامل</a>
+      <span>کدنویسی شده توسط طاها ♥</span>
+      <span class="sep">·</span>
+      <a data-link="repo" href="https://github.com/Imtaha2zoo/Tekaf_center" target="_blank" rel="noopener">GitHub Repository</a>
+      <span class="sep">·</span>
+      <a data-link="releases" href="https://github.com/Imtaha2zoo/Tekaf_center/releases" target="_blank" rel="noopener">Releases</a>
     </div>
   </div>
 </footer>
 
-<div id="lightbox"><img id="lbImg" alt=""></div>
+<button id="toTop" type="button" aria-label="بازگشت به بالا">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="lightbox" aria-hidden="true" role="dialog" aria-modal="true"><img id="lbImg" alt=""></div>
+
+<!-- پنل جزئیات قابلیت -->
+<div class="detail" id="detail" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="detail-card glass">
+    <button class="detail-close" id="detailClose" type="button" aria-label="بستن">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+    </button>
+    <div class="detail-grid">
+      <div class="detail-more" id="detailMore"></div>
+      <div class="detail-sum">
+        <div class="ic" id="detailIc"></div>
+        <h3 id="detailTitle"></h3>
+        <p id="detailDesc"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- منوی کپی دابل‌کلیک -->
+<div class="copy-menu" id="copyMenu">
+  <button type="button" id="copyBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke-linecap="round"/></svg>
+    کپی متن
+  </button>
+</div>
+<div class="copy-toast" id="copyToast">کپی شد ✓</div>
 
 <script>
-/* ---------- لینک‌های گیت‌هاب ----------
-   وقتی صفحه روی GitHub Pages باشد (username.github.io/repo/) لینک‌ها خودکار
-   به همان مخزن اشاره می‌کنند. اگر فایل را محلی باز می‌کنی، آدرس زیر را
-   با آدرس مخزن خودت عوض کن: */
-var SEG = location.pathname.split('/').filter(Boolean);
-var REPO = (location.hostname.indexOf('github.io') !== -1 && SEG.length >= 2)
-  ? 'https://github.com/' + SEG[0] + '/' + SEG[1]
-  : 'https://github.com/Imtaha2zoo/Tekaf_center';
-['ghRepo','ghRepo2','ghRepo3','ghRepo4','ghRepo5'].forEach(function(id){
-  var el = document.getElementById(id); if(el) el.href = REPO;
-});
-['ghRelease','ghRelease2','ghRelease3'].forEach(function(id){
-  var el = document.getElementById(id); if(el) el.href = REPO + '/releases';
-});
+"use strict";
 
-/* ---------- ذرات سفید به سبک PS5 ---------- */
+/* ۰) تایپ عنوان بزرگ — این ماژول در نسخهٔ قبلی جا مانده بود و تیتر خالی می‌ماند */
 (function(){
-  var cv = document.getElementById('particles');
-  if(!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ctx = cv.getContext('2d'), W, H, ps = [], dpr = Math.min(window.devicePixelRatio||1, 2);
-  function resize(){
-    W = cv.offsetWidth; H = cv.offsetHeight;
-    cv.width = W*dpr; cv.height = H*dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n = Math.min(90, Math.floor(W*H/14000));
-    ps = [];
-    for(var i=0;i<n;i++){
-      ps.push({
-        x: Math.random()*W, y: Math.random()*H,
-        r: .6 + Math.random()*1.8,
-        vy: .12 + Math.random()*.35,
-        vx: (Math.random()-.5)*.18,
-        a: .12 + Math.random()*.5,
-        tw: Math.random()*Math.PI*2
-      });
-    }
+  var el=document.getElementById("typed"),shine=document.getElementById("shine"),caret=document.getElementById("caret");
+  if(!el)return;
+  var BRAND=el.textContent.trim()||"تکاف سنتر";
+  var FEATURES=["داشبورد لحظه‌ای","هزینه ثانیه‌به‌ثانیه","حساب دفتری مشتری‌ها","نسخه اندروید آفلاین"];
+  var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(reduce)return; /* بدون انیمیشن: همان متن ثابت — درخشش لازم نیست */
+  var ti=0;
+  /* درخشش فقط روی متن برند و فقط در لحظهٔ اتمام آن؛ هم‌متن با تایپ است و
+     بلافاصله پس از پایان انیمیشن خاموش می‌شود تا هیچ حروف سفید اضافه‌ای
+     پشت متن تایپ‌شونده دیده نشود */
+  function sweep(){
+    if(!shine)return;
+    shine.textContent=el.textContent;
+    shine.classList.remove("on");void shine.offsetWidth;
+    shine.classList.add("on");
   }
-  function tick(){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<ps.length;i++){
-      var p = ps[i];
-      p.y -= p.vy; p.x += p.vx; p.tw += .02;
-      if(p.y < -4){ p.y = H+4; p.x = Math.random()*W; }
-      if(p.x < -4) p.x = W+4; if(p.x > W+4) p.x = -4;
-      var al = p.a * (0.65 + 0.35*Math.sin(p.tw));
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fillStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')';
-      ctx.shadowColor = 'rgba(255,255,255,.8)';
-      ctx.shadowBlur = p.r*3;
-      ctx.fill();
-    }
-    requestAnimationFrame(tick);
+  if(shine)shine.addEventListener("animationend",function(){shine.classList.remove("on");});
+  function type(text,feat,cb){
+    el.classList.toggle("feat",feat);
+    var i=0;clearTimeout(ti);
+    (function step(){
+      el.textContent=text.slice(0,++i);
+      if(i<text.length)ti=setTimeout(step,85+Math.random()*60);
+      else if(cb)ti=setTimeout(cb,1900);
+    })();
   }
-  window.addEventListener('resize', resize);
-  resize(); tick();
+  function wipe(cb){
+    clearTimeout(ti);
+    var t=el.textContent;
+    (function step(){
+      if(t.length){t=t.slice(0,-1);el.textContent=t;ti=setTimeout(step,36);}
+      else cb();
+    })();
+  }
+  function next(k){
+    if(shine)shine.classList.remove("on");
+    wipe(function(){type(FEATURES[k%FEATURES.length],true,function(){next(k+1);});});
+  }
+  function start(){
+    el.textContent="";
+    type(BRAND,false,function(){
+      sweep();
+      ti=setTimeout(function(){next(0);},2300);
+    });
+  }
+  /* منتظر فونت می‌مانیم ولی حداکثر ۶۰۰ms — اگر CDN کند بود با فونت جایگزین شروع می‌شود */
+  var t0=setTimeout(start,600);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){clearTimeout(t0);setTimeout(start,60);});
 })();
 
-/* ---------- reveal on scroll ---------- */
-document.documentElement.classList.add('js');
+/* ۱) لینک‌ها */
+var USER="Imtaha2zoo",REPO="Tekaf_center",TAG="V1.1",APK_FILE="Tekaf-Center-v1.1.apk";
+var BASE="https://github.com/"+USER+"/"+REPO;
+var LINKS={repo:BASE,readme:BASE+"#readme",releases:BASE+"/releases",apk:BASE+"/releases/download/"+TAG+"/"+APK_FILE,pages:"https://"+USER.toLowerCase()+".github.io/"+REPO+"/"};
 (function(){
-  var els = document.querySelectorAll('[data-reveal]');
-  if(!('IntersectionObserver' in window)){
-    els.forEach(function(e){ e.classList.add('show'); }); return;
+  document.querySelectorAll("[data-link]").forEach(function(el){
+    var key=el.getAttribute("data-link");
+    if(!LINKS[key])return;
+    el.href=LINKS[key];el.setAttribute("rel","noopener");
+    if(key==="apk"){el.setAttribute("download",APK_FILE);el.removeAttribute("target");}
+    else{el.setAttribute("target","_blank");}
+  });
+})();
+
+/* ۲) منوی همبرگری */
+(function(){
+  var burger=document.getElementById("burger"),menu=document.getElementById("mobileMenu");
+  if(!burger||!menu)return;
+  function setMenu(open){
+    burger.classList.toggle("open",open);menu.classList.toggle("open",open);
+    burger.setAttribute("aria-expanded",String(open));
+    burger.setAttribute("aria-label",open?"بستن منو":"باز کردن منو");
+    menu.setAttribute("aria-hidden",String(!open));
+    document.body.style.overflow=open?"hidden":"";document.body.classList.toggle("ui-lock",open);
+    menu.querySelectorAll(".mm-in > a").forEach(function(item,i){
+      item.style.transitionDelay=open?(70+i*34)+"ms":"0ms";
+    });
   }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){
-        en.target.classList.add('show');
-        io.unobserve(en.target);
+  burger.addEventListener("click",function(){setMenu(!menu.classList.contains("open"));});
+  menu.addEventListener("click",function(e){if(e.target===menu)setMenu(false);});
+  menu.querySelectorAll("a").forEach(function(l){l.addEventListener("click",function(){setMenu(false);});});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")setMenu(false);});
+  window.addEventListener("resize",function(){if(window.innerWidth>1024)setMenu(false);},{passive:true});
+})();
+
+/* ۳) اسکرول نرم */
+var smoothScrollTo;
+(function(){
+  var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches,anim=0;
+  function ease(t){return 1-Math.pow(1-t,3);}
+  function go(targetY,duration){
+    if(anim)cancelAnimationFrame(anim);
+    if(reduce){window.scrollTo(0,targetY);return;}
+    var startY=window.pageYOffset,diff=targetY-startY,t0=performance.now();
+    function frame(now){
+      var p=Math.min(1,(now-t0)/duration);
+      window.scrollTo(0,startY+diff*ease(p));
+      if(p<1)anim=requestAnimationFrame(frame);else anim=0;
+    }
+    anim=requestAnimationFrame(frame);
+  }
+  smoothScrollTo=go;
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener("click",function(e){
+      var sel=link.getAttribute("href");
+      if(!sel||sel==="#")return;
+      var t=document.querySelector(sel);if(!t)return;
+      e.preventDefault();
+      var off=window.innerWidth>1024?104:76;
+      var y=t.getBoundingClientRect().top+window.pageYOffset-off;
+      go(Math.max(0,y),520);
+      if(history.pushState)history.pushState(null,"",sel);
+    });
+  });
+  var tb=document.getElementById("toTop");
+  if(tb)tb.addEventListener("click",function(){go(0,580);});
+})();
+
+/* ۴) دکمه بازگشت به بالا */
+(function(){
+  var b=document.getElementById("toTop");if(!b)return;
+  var ticking=false;
+  function upd(){b.classList.toggle("show",window.pageYOffset>560);ticking=false;}
+  window.addEventListener("scroll",function(){if(ticking)return;ticking=true;requestAnimationFrame(upd);},{passive:true});
+  upd();
+})();
+
+/* ۵) اسکرول‌بار سفارشی — سمت راست، نرم و داینامیک */
+(function(){
+  var bar=document.getElementById("scrollbar"),thumb=document.getElementById("scrollThumb");
+  if(!bar||!thumb)return;
+  var track=bar.querySelector(".track");
+  var dragging=false,startY=0,startScroll=0,ticking=false,idleT=0;
+  function metrics(){
+    var doc=document.documentElement;
+    var sh=doc.scrollHeight,vh=window.innerHeight;
+    var trackH=bar.clientHeight;
+    var ratio=vh/sh;
+    var thumbH=Math.max(44,Math.round(trackH*ratio));
+    return {sh:sh,vh:vh,trackH:trackH,thumbH:thumbH,max:sh-vh};
+  }
+  /* حس نرم: هنگام اسکرول کامل روشن؛ بعد از ۱.۱ ثانیه سکون، کم‌نور می‌شود */
+  function pulse(){
+    bar.classList.add("active");
+    clearTimeout(idleT);
+    idleT=setTimeout(function(){if(!dragging)bar.classList.remove("active");},1100);
+  }
+  function render(){
+    var m=metrics();
+    if(m.max<=4){bar.classList.remove("ready");bar.classList.remove("active");thumb.style.height="0";ticking=false;return;}
+    bar.classList.add("ready");pulse();
+    thumb.style.height=m.thumbH+"px";
+    var p=window.pageYOffset/m.max;
+    var top=p*(m.trackH-m.thumbH);
+    thumb.style.transform="translateY("+top+"px)";
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){if(ticking)return;ticking=true;requestAnimationFrame(render);},{passive:true});
+  window.addEventListener("resize",function(){requestAnimationFrame(render);},{passive:true});
+  window.addEventListener("load",function(){setTimeout(render,60);});
+  function startDrag(clientY){
+    dragging=true;thumb.classList.add("drag");
+    startY=clientY;startScroll=window.pageYOffset;
+    document.body.style.userSelect="none";
+  }
+  function moveDrag(clientY){
+    if(!dragging)return;
+    var m=metrics();
+    var deltaPx=clientY-startY;
+    var scrollable=m.trackH-m.thumbH;
+    if(scrollable<=0)return;
+    var deltaScroll=(deltaPx/scrollable)*m.max;
+    window.scrollTo(0,startScroll+deltaScroll);
+  }
+  function endDrag(){dragging=false;thumb.classList.remove("drag");document.body.style.userSelect="";pulse();}
+  thumb.addEventListener("mousedown",function(e){e.preventDefault();startDrag(e.clientY);});
+  window.addEventListener("mousemove",function(e){moveDrag(e.clientY);});
+  window.addEventListener("mouseup",endDrag);
+  thumb.addEventListener("touchstart",function(e){startDrag(e.touches[0].clientY);},{passive:true});
+  window.addEventListener("touchmove",function(e){if(dragging)moveDrag(e.touches[0].clientY);},{passive:true});
+  window.addEventListener("touchend",endDrag);
+  /* کلیک روی ریل: پرش نرم به همان نقطه */
+  if(track)track.addEventListener("pointerdown",function(e){
+    if(e.target===thumb)return;
+    var r=track.getBoundingClientRect(),m=metrics();
+    var scrollable=m.trackH-m.thumbH;
+    if(scrollable<=0)return;
+    var p=(e.clientY-r.top-m.thumbH/2)/scrollable;
+    p=Math.max(0,Math.min(1,p));
+    var target=Math.round(p*m.max);
+    if(typeof smoothScrollTo==="function")smoothScrollTo(target,460);else window.scrollTo(0,target);
+    pulse();
+  });
+  render();
+})();
+
+/* ۶) اسپات‌لایت (کم‌شدن نور پس‌زمینه هنگام هاور روی باکس‌ها) */
+(function(){
+  var spot=document.getElementById("spot");
+  if(!spot||window.matchMedia("(pointer:coarse)").matches)return;
+  var targets=document.querySelectorAll(".card,.step,.reason,.stat,.glass.lift");
+  var raf=0,mx=0,my=0;
+  function move(e){
+    mx=e.clientX;my=e.clientY;
+    if(raf)return;
+    raf=requestAnimationFrame(function(){
+      spot.style.setProperty("--sx",mx+"px");
+      spot.style.setProperty("--sy",my+"px");
+      raf=0;
+    });
+  }
+  targets.forEach(function(el){
+    el.addEventListener("mouseenter",function(e){
+      document.body.classList.add("spot");
+      el.classList.add("spot-on");
+      move(e);
+    });
+    el.addEventListener("mousemove",move);
+    el.addEventListener("mouseleave",function(){
+      document.body.classList.remove("spot");
+      el.classList.remove("spot-on");
+    });
+  });
+})();
+
+/* ۷) رمزگشایی اعداد در ۵۰۰ms */
+(function(){
+  var counters=Array.prototype.slice.call(document.querySelectorAll("[data-decode]"));
+  if(!counters.length)return;
+  var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var pool="0AbHdX79K2Qm5Z۰۱۲۳۴۵۶۷۸۹";
+  var done=new WeakSet();
+  function rnd(){return pool.charAt(Math.floor(Math.random()*pool.length));}
+  function decode(el){
+    if(done.has(el))return;done.add(el);
+    var final=el.getAttribute("data-decode")||"";el.innerHTML="";
+    var spans=Array.prototype.map.call(final,function(){
+      var s=document.createElement("span");s.className="ch scram";s.textContent=rnd();el.appendChild(s);return s;
+    });
+    if(reduce){spans.forEach(function(s,i){s.textContent=final.charAt(i);s.classList.remove("scram");});return;}
+    var dur=500,t0=performance.now(),last=0;
+    function frame(now){
+      var p=Math.min(1,(now-t0)/dur),resolved=Math.floor(p*spans.length);
+      if(now-last>=42){
+        spans.forEach(function(s,i){
+          if(i<resolved){s.textContent=final.charAt(i);s.classList.remove("scram");}
+          else{s.textContent=rnd();s.classList.add("scram");}
+        });
+        last=now;
       }
-    });
-  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-  els.forEach(function(e, i){
-    e.style.transitionDelay = (i % 4) * 70 + 'ms';
-    io.observe(e);
-  });
-})();
-
-/* ---------- لایت‌باکس گالری ---------- */
-(function(){
-  var lb = document.getElementById('lightbox'), img = document.getElementById('lbImg');
-  document.querySelectorAll('[data-lightbox]').forEach(function(a){
-    a.addEventListener('click', function(ev){
-      ev.preventDefault();
-      img.src = a.getAttribute('href');
-      lb.classList.add('open');
-    });
-  });
-  lb.addEventListener('click', function(){ lb.classList.remove('open'); img.removeAttribute('src'); });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ lb.classList.remove('open'); img.removeAttribute('src'); }
-  });
-})();
-
-/* ---------- دکمه کپی کد اجرا ---------- */
-(function(){
-  var btn = document.createElement('button');
-  btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'کپی';
-  var bar = document.querySelector('.term .bar');
-  if(bar){ bar.appendChild(btn); }
-  btn.addEventListener('click', function(){
-    var txt = document.getElementById('runCode').innerText;
-    function done(){ btn.textContent = 'کپی شد'; setTimeout(function(){ btn.textContent = 'کپی'; }, 1600); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(done);
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = txt; document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); }catch(e){}
-      document.body.removeChild(ta); done();
+      if(p<1)requestAnimationFrame(frame);
+      else spans.forEach(function(s,i){s.textContent=final.charAt(i);s.classList.remove("scram");});
     }
+    requestAnimationFrame(frame);
+  }
+  if(!("IntersectionObserver" in window)){counters.forEach(decode);return;}
+  var io=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){if(en.isIntersecting){decode(en.target);io.unobserve(en.target);}});
+  },{threshold:.55});
+  counters.forEach(function(c){io.observe(c);});
+})();
+
+/* ۸) حرکت تصادفی دکمه‌های فوتر */
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".drift"));
+  if(!btns.length)return;
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches||window.matchMedia("(pointer:coarse)").matches)return;
+  function move(b,i){
+    var x=Math.round((Math.random()*2-1)*7),y=Math.round((Math.random()*2-1)*6);
+    b.style.setProperty("--dx",x+"px");b.style.setProperty("--dy",y+"px");
+    b._t=setTimeout(function(){move(b,i);},1900+Math.random()*1500+i*80);
+  }
+  btns.forEach(function(b,i){setTimeout(function(){move(b,i);},i*280);});
+  document.addEventListener("visibilitychange",function(){
+    btns.forEach(function(b,i){clearTimeout(b._t);if(!document.hidden)move(b,i);});
+  });
+})();
+
+/* ۹) ذرات سراسری */
+(function(){
+  var canvas=document.getElementById("particles");if(!canvas)return;
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){canvas.style.display="none";return;}
+  var ctx=canvas.getContext("2d",{alpha:true}),W=0,H=0,pts=[],fid=0,visible=!document.hidden,last=0;
+  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  function count(){var w=window.innerWidth;if(w<560)return 25;if(w<900)return 38;if(w<1400)return 55;return 68;}
+  function make(){pts=[];for(var i=0;i<count();i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,vx:(Math.random()-.5)*.13,vy:(Math.random()-.5)*.11,a:.13+Math.random()*.42,ph:Math.random()*Math.PI*2});}
+  function resize(){W=window.innerWidth;H=window.innerHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=W+"px";canvas.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0);make();}
+  function render(now){
+    if(!visible){fid=0;return;}
+    fid=requestAnimationFrame(render);
+    if(now-last<33)return;last=now;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];p.x+=p.vx;p.y+=p.vy;p.ph+=.022;
+      if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;if(p.y<-4)p.y=H+4;if(p.y>H+4)p.y=-4;
+      var vf=.98-(p.y/H)*.28,pulse=.72+Math.sin(p.ph)*.28,a=p.a*vf*pulse;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,"+a.toFixed(3)+")";ctx.fill();
+    }
+  }
+  var st=false;
+  function fade(){var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);var pr=Math.min(1,window.pageYOffset/max);document.documentElement.style.setProperty("--pfade",(1-pr*.52).toFixed(3));st=false;}
+  window.addEventListener("scroll",function(){if(st)return;st=true;requestAnimationFrame(fade);},{passive:true});
+  var rt=0;
+  window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){dpr=Math.min(window.devicePixelRatio||1,1.5);resize();fade();},140);},{passive:true});
+  document.addEventListener("visibilitychange",function(){visible=!document.hidden;if(visible&&!fid)fid=requestAnimationFrame(render);});
+  resize();fade();fid=requestAnimationFrame(render);
+})();
+
+/* ۱۰) ریویل */
+document.documentElement.classList.add("js");
+(function(){
+  var els=Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("show");});return;}
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add("show");io.unobserve(en.target);}});},{threshold:.06,rootMargin:"0px 0px -5% 0px"});
+  els.forEach(function(e,i){e.style.transitionDelay=Math.min((i%4)*34,102)+"ms";io.observe(e);});
+})();
+
+/* ۱۱) لایت‌باکس */
+(function(){
+  var lb=document.getElementById("lightbox"),img=document.getElementById("lbImg");if(!lb||!img)return;
+  var prev="";
+  document.querySelectorAll("[data-lightbox]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      e.preventDefault();
+      var t=a.querySelector("img");img.src=a.getAttribute("href");img.alt=t?t.alt:"";
+      lb.classList.add("open");lb.setAttribute("aria-hidden","false");
+      prev=document.body.style.overflow;document.body.style.overflow="hidden";document.body.classList.add("ui-lock");
+    });
+  });
+  function close(){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");img.removeAttribute("src");document.body.style.overflow=prev;document.body.classList.remove("ui-lock");}
+  lb.addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("open"))close();});
+})();
+
+/* ۱۲) پنل جزئیات قابلیت (کلیک روی کارت/استپ/دلیل) */
+(function(){
+  var panel=document.getElementById("detail");
+  var moreBox=document.getElementById("detailMore");
+  var icBox=document.getElementById("detailIc");
+  var titleEl=document.getElementById("detailTitle");
+  var descEl=document.getElementById("detailDesc");
+  var closeBtn=document.getElementById("detailClose");
+  if(!panel)return;
+  var prevOverflow="";
+  function open(src){
+    var title=src.getAttribute("data-title")||(src.querySelector("h3")?src.querySelector("h3").textContent.trim():"");
+    var desc=src.querySelector("p")?src.querySelector("p").innerHTML:"";
+    var more=src.getAttribute("data-more")||"";
+    var icon=src.querySelector(".ic svg")||src.querySelector("svg");
+    icBox.innerHTML=icon?icon.outerHTML:"";
+    titleEl.textContent=title;
+    descEl.innerHTML=desc;
+    moreBox.innerHTML='<div class="kicker">جزئیات بیشتر</div><h2>'+title+'</h2>'+more;
+    panel.classList.add("open");panel.setAttribute("aria-hidden","false");
+    prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";document.body.classList.add("ui-lock");
+  }
+  function close(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");document.body.style.overflow=prevOverflow;document.body.classList.remove("ui-lock");}
+  document.querySelectorAll("[data-expand]").forEach(function(el){
+    el.addEventListener("click",function(e){
+      /* اگر روی لینک داخل باکس کلیک شد، باز نشود */
+      if(e.target.closest("a"))return;
+      open(el);
+    });
+  });
+  closeBtn.addEventListener("click",close);
+  panel.addEventListener("click",function(e){if(e.target===panel)close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open"))close();});
+})();
+
+/* ۱۳) کپی با دابل‌کلیک + منوی اختصاصی */
+(function(){
+  var menu=document.getElementById("copyMenu"),btn=document.getElementById("copyBtn"),toast=document.getElementById("copyToast");
+  if(!menu||!btn)return;
+  var pending="";
+  function showToast(){
+    toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t=setTimeout(function(){toast.classList.remove("show");},1500);
+  }
+  function doCopy(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showToast,function(){fallback(text);});
+    }else fallback(text);
+  }
+  function fallback(text){
+    var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
+    ta.style.cssText="position:fixed;top:-9999px;opacity:0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);showToast();
+  }
+  function hideMenu(){menu.classList.remove("open");}
+  function showMenu(x,y){
+    menu.style.left=x+"px";menu.style.top=y+"px";menu.classList.add("open");
+  }
+  /* فقط داخل بخش‌های متنی اجازهٔ کپی */
+  var zones=document.querySelectorAll(".card p,.step p,.reason p,.when li,.sec-head p,.hero p.lead,.detail-more li,.detail-sum p,.term pre,td,th,.badge,figcaption");
+  zones.forEach(function(z){
+    z.addEventListener("dblclick",function(e){
+      var text=(window.getSelection&&String(window.getSelection())) || z.innerText;
+      text=(text||"").trim();
+      if(!text)text=z.innerText.trim();
+      if(!text)return;
+      pending=text;
+      var mx=e.clientX,my=e.clientY;
+      showMenu(mx,my);
+      e.stopPropagation();
+    });
+  });
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(pending)doCopy(pending);
+    hideMenu();
+    if(window.getSelection)window.getSelection().removeAllRanges();
+  });
+  document.addEventListener("click",function(e){if(!menu.contains(e.target))hideMenu();});
+  document.addEventListener("scroll",hideMenu,{passive:true});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")hideMenu();});
+})();
+
+/* ۱۴) دکمه کپی ترمینال */
+(function(){
+  var bar=document.querySelector(".term .bar"),code=document.getElementById("runCode");if(!bar||!code)return;
+  var b=document.createElement("button");b.className="copy";b.type="button";b.textContent="کپی";bar.appendChild(b);
+  function done(){b.textContent="کپی شد";setTimeout(function(){b.textContent="کپی";},1500);}
+  b.addEventListener("click",function(){
+    var t=code.innerText;
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){fb(t);});
+    else fb(t);
+    function fb(x){var ta=document.createElement("textarea");ta.value=x;ta.style.cssText="position:fixed;top:-9999px";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
   });
 })();
 </script>
